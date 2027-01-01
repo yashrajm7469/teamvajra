@@ -18,11 +18,11 @@
   const actions={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',
     KeyS:'brake',ArrowDown:'brake',Space:'boost',ShiftLeft:'boost'};
   const driving={};
-  let state='closed',scene,race,auto=true,storm=false,practice=false;
+  let state='closed',scene,race,storm=false,practice=false;
   let frame=0,accum=0,last=0,countdown=0,previousCount=0;
   const bestTimes={};
   let lastCue=0;
-  const recordKey=()=>practice?'vajra-hairpin-'+(storm?'storm':'sunset'):storm?'vajra-loni-storm-v2':'vajra-loni-sunset-v2';
+  const recordKey=()=>practice?'vajra-hairpin-standing-'+(storm?'storm':'sunset'):storm?'vajra-loni-storm-v2':'vajra-loni-sunset-v2';
   const format=seconds=>{
     const t=Math.round(seconds*100);
     return Math.floor(t/6000)+':'+(t%6000/100).toFixed(2).padStart(5,'0');
@@ -51,6 +51,7 @@
   syncAudio();
   function updateInputs(){
     const keys=new Set(held.values());
+    if(keys.has('gas+boost')){keys.add('gas');keys.add('boost');}
     for(const b of buttons){
       const key=b.dataset.drive;
       driving[key]=keys.has(key);
@@ -73,7 +74,7 @@
     setText('position',practice?'01':race.rank+'/5');
     setText('lap',practice?Math.max(0,Math.ceil(V.practiceEnd-p.d))+' m':race.lap+'/2');
     setText('clock',format(race.time));setText('speed',Math.round(p.speed*3.6));setText('gear',race.gear);
-    const tip=race.noticeTime>0?race.notice:!race.auto&&p.speed<.1&&state==='running'?'Hold gas to go':
+    const tip=race.noticeTime>0?race.notice:p.speed<.1&&state==='running'&&!race.gas?'Hold Gas or W to go':
       race.curb?'On the kerb':race.slide>.53?'Sliding':race.thrust?'Boost':'';
     setText('race-message',tip);
     const sign=$('guide'),exit=practice&&p.d>78;
@@ -132,15 +133,13 @@
     if(scene){scene.nextCamera();redraw();}
   };
   function grid(){
-    state='ready';race=V.newRace(storm,auto,practice);
+    state='ready';race=V.newRace(storm,practice);
     document.querySelectorAll('[data-weather]').forEach(el=>{
       el.setAttribute('aria-pressed',String((el.dataset.weather==='storm')===storm));
     });
-    $('throttle').setAttribute('aria-pressed',String(auto));
-    $('throttle').querySelector('span').textContent=auto?'On':'Off';
     if(practice){
       const speed=Math.round(V.guide(race).target*3.6);
-      present('Hairpin','Start at 72 km/h. Brake to '+speed+' km/h, turn right and stay inside the white lines.','Start run');
+      present('Hairpin','Accelerate from rest. Slow to '+speed+' km/h for the right turn and stay inside the white lines.','Start run');
     }else present('Loni Circuit',storm?'Reduced grip and low visibility. Brake early for the hairpins.':'Pass four rivals. Brake before the hairpins and boost on the straight.','Start race');
     redraw();
   }
@@ -156,7 +155,6 @@
   dialog.addEventListener('close',close);
   document.querySelectorAll('[data-game]').forEach(el=>el.onclick=open);
   document.querySelectorAll('[data-weather]').forEach(el=>el.onclick=()=>{storm=el.dataset.weather==='storm';grid();});
-  $('throttle').onclick=()=>{auto=!auto;grid();};
   $('practice').onclick=()=>{practice=!practice;grid();};
   $('restart').onclick=()=>{sound.stop();practice=false;grid();};
   new ResizeObserver(redraw).observe(dialog);
@@ -176,7 +174,7 @@
     cancelAnimationFrame(frame);
     if(state!=='paused'){
       countdown=3;previousCount=0;lastCue=0;
-      race=V.newRace(storm,auto,practice);
+      race=V.newRace(storm,practice);
     }
     state=countdown>0?'countdown':'running';
     accum=0;last=performance.now();
@@ -203,7 +201,7 @@
       setText('card-place',race.rank+' / 5');
       present(race.rank===1?'Race win':'Finish',record?'New personal best!':'','Race again');
     }
-    // Offer direct rematch and a way back to weather and throttle options.
+    // Offer a direct rematch and a way back to the race menu.
     $('restart').hidden=false;
     setTimeout(()=>{if(state==='finished')sound.stop();},1000);
   }
@@ -288,13 +286,23 @@
     });
     open();
   }else if(location.hash==='#race')open();
-  // Pedals have separate pointer captures so a second thumb can brake or boost.
+  // One thumb can slide from Gas up to Boost while the other steers.
+  const boostButton=buttons.find(b=>b.dataset.drive==='boost');
   for(const button of buttons){
     if(steer.contains(button))continue;
+    let boostZone;
     button.onpointerdown=e=>{
       if(!playing())return;
       e.preventDefault();button.setPointerCapture(e.pointerId);
+      if(button.dataset.drive==='gas')boostZone=boostButton.getBoundingClientRect();
       held.set(e.pointerId,button.dataset.drive);updateInputs();
+    };
+    if(button.dataset.drive==='gas')button.onpointermove=e=>{
+      if(!held.has(e.pointerId))return;
+      const boost=e.clientY<=boostZone.bottom&&e.clientY>=boostZone.top-12&&
+        e.clientX>=boostZone.left-12&&e.clientX<=boostZone.right+12;
+      const action=boost?'gas+boost':'gas';
+      if(held.get(e.pointerId)!==action){held.set(e.pointerId,action);updateInputs();}
     };
     button.onlostpointercapture=button.onpointerup=button.onpointercancel=e=>{
       if(held.delete(e.pointerId))updateInputs();

@@ -79,11 +79,11 @@
       dx:0,speed:0,hit:0,finish:0,steer:0,returnTime:0,lean:0,pitch:0,yaw:0,roll:0,
       brake:false,onWall:false,contact:0,avoid:0,avoidTime:0};
   }
-  function newRace(storm=false,auto=true,practice=false){
+  function newRace(storm=false,practice=false){
     const cars=practice?[car(0)]:paint.map((_,i)=>car(i)),p=cars[0];
-    if(practice)Object.assign(p,{d:practiceStart,x:-.85,speed:20});
-    return {cars,p,storm,auto,practice,time:0,lap:1,rank:cars.length,boost:1,thrust:false,lock:0,
-      braking:false,gas:false,slide:0,notice:'',noticeTime:0,gear:practice?5:1,rpm:practice?8300:1150,
+    if(practice)Object.assign(p,{d:practiceStart,x:-.85});
+    return {cars,p,storm,practice,time:0,lap:1,rank:cars.length,boost:1,thrust:false,lock:0,
+      braking:false,gas:false,slide:0,notice:'',noticeTime:0,gear:1,rpm:1150,
       flash:0,bolt:0,lastLightning:-20,hits:0,wide:false,apexSpeed:0,firstBrake:null,
       firstLap:0,gridTime:0,boostView:0,skids:[],skidPoint:null,impact:null,curb:0,clean:true};
   }
@@ -116,8 +116,9 @@
     bot.avoidTime=Math.max(0,bot.avoidTime-dt);
     for(const other of r.cars){
       if(other===bot||other.finish)continue;
-      const gap=other.d-bot.d;
-      if(gap<0||gap>8||Math.abs(other.x-bot.x)>1.6)continue;
+      // Look ahead across the lap boundary, even if a driver is still on the grid.
+      const gap=wrap(other.d-bot.d);
+      if(gap>(other.speed<1?15:8)||Math.abs(other.x-bot.x)>1.6)continue;
       if(!bot.avoidTime){
         bot.avoid=other.x<=0?1:-1;
         bot.avoidTime=.52;
@@ -179,9 +180,9 @@
     const brake=!!input.brake;
     if(brake&&r.firstBrake===null)r.firstBrake=p.d;
     p.brake=r.braking=brake;
-    r.gas=!!(r.auto||input.gas||input.boost)&&!brake;
+    r.gas=!!input.gas&&!brake;
     const wasBoost=r.thrust;
-    r.thrust=!!input.boost&&!r.lock&&!edge&&!brake&&r.boost>0;
+    r.thrust=r.gas&&!!input.boost&&!r.lock&&!edge&&r.boost>0;
     if(r.thrust&&!wasBoost)play('boost');
     r.boost=clamp(r.boost+(r.thrust?-.31:.071)*dt,0,1);
     if(r.boost===0)r.lock=4;

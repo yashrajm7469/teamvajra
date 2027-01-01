@@ -65,27 +65,27 @@ Open **Graphics** with the sliders button on the race menu or while paused. **Au
 
 Pick **Sunset** or **Storm**, then select **Start race**. Four other drivers join you for two 750 m laps on the fictional Loni Circuit. Storm adds fog, rain, lightning and lower grip. The game respects the device’s reduced motion preference for lightning flashes and camera effects.
 
-The kart follows the direction of the course. Steer to choose your line and pass other karts. Brake before tight bends, then accelerate as the track opens up. Use boost on the straights and release it to recharge. Contact with rivals and running wide slow you down. The corner sign shows the turn direction, the distance to turn-in and a suggested speed. When it says **Brake**, slow down. When it says **Release**, let go of the brake. Apply the throttle on exit. Your best time includes the run from the starting grid to the line. The fastest lap shown on the results screen measures line to line.
+The kart follows the direction of the course. Steer to choose your line and pass other karts. Brake before tight bends, then accelerate as the track opens up. Use boost with the accelerator on the straights and release it to recharge. Contact with rivals and running wide slow you down. The corner sign shows the turn direction, the distance to turn-in and a suggested speed. When it says **Brake**, slow down. When it says **Release**, let go of the brake. Apply the throttle on exit. Your best time includes the run from the starting grid to the line. The fastest lap shown on the results screen measures line to line.
 
 ### Hairpin challenge
 
-Select **Hairpin challenge** and **Start run**. You enter the 111 m sector at 72 km/h. The first right turn is named Pravara. Aim for 60 km/h in Sunset or 51 km/h in Storm. Start braking earlier in rain. Tap right to keep the kart off the outside kerb. Release the brake to pick up speed and follow the road to the finish.
+Select **Hairpin challenge** and **Start run**. Accelerate from a standing start for the 111 m sector. The first right turn is named Pravara. Aim for 60 km/h in Sunset or 51 km/h in Storm. Start braking earlier in rain. Tap right to keep the kart off the outside kerb. Release the brake and press the accelerator to pick up speed on the exit.
 
-The game checks your speed at the apex, the centre of the bend. A small margin above the target is allowed. Stay inside the white lines and avoid contact. **Retry** restores the same rolling start and clears damage feedback, tyre marks and boost use. Only clean runs set a practice record. **Race menu** goes back to the starting grid.
+The game checks your speed at the apex, the centre of the bend. A small margin above the target is allowed. Stay inside the white lines and avoid contact. **Retry** restores the same standing start and clears damage feedback, tyre marks and boost use. Only clean runs set a practice record. **Race menu** goes back to the starting grid.
 
 ### Controls
 
 | Action | Desktop | Touchscreen |
 | --- | --- | --- |
 | Steer | A / D or left / right arrows | Tap or hold either arrow for a full turn. Slide the gold stick for partial steering. Lift to centre it. |
-| Accelerate | W or up arrow | Hold the gas pedal |
+| Accelerate | Hold W or the up arrow | Hold Gas |
 | Brake | S or down arrow | Hold the brake pedal |
-| Boost | Space | Hold the lightning bolt |
+| Boost | Hold W and Space | Slide from Gas up to the lightning bolt without lifting, or hold both buttons |
 | Pause or resume | P | Tap pause or Resume |
 | Change camera | C | Tap the camera icon |
 | Sound | M | Tap the speaker |
 
-Auto throttle starts on. Switch it off before the race for manual acceleration. On touchscreens you can steer and use the pedals at the same time. The game pauses if the tab loses focus.
+The kart starts at rest in both modes. Hold the accelerator through the countdown to launch at GO, or press it later. Release to coast. The brake overrides the accelerator. Boost only works with the accelerator held. On touchscreens you can steer and use the pedals at the same time. The game pauses if the tab loses focus.
 
 Sound starts with the race. Web Audio synthesizes the effects as you drive. The game automatically scales rendering resolution and has a software renderer for browsers without WebGL. The game draws the driver and kart with original 3D meshes. The tree canopies use layers of leaf textures drawn on the device. Shaders distinguish rubber, paint, cloth, visor glass and metal. Opponent karts have fewer parts to reduce rendering cost. The browser keeps separate records for clean practice runs and full races in both weather conditions, plus the sound preference. Storage is local and can vary when opening files directly. The course and handling are fictional. Game values are for play and do not predict the performance of the team’s real kart.
 

@@ -351,13 +351,17 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 .race-copy p{font-size:clamp(1rem,1.4vw,1.25rem);max-width:36ch;text-wrap:pretty}
 .keys,.touch-tip{font-size:.88rem;margin-top:1.4rem;color:#e2e3ed;max-width:46ch}
 .touch-tip{display:none}
-.race-actions,.conditions,.conditions button,.auto{display:flex;align-items:center;gap:.65rem}
+.race-actions,.conditions,.conditions button{display:flex;align-items:center;gap:.65rem}
 .conditions{gap:0;width:fit-content}
-.conditions button,.auto{background:#11151dbb;padding:.85rem 1.2rem;border:1px solid #fff5;line-height:1;font-weight:700}
+.conditions button{background:#11151dbb;padding:.85rem 1.2rem;border:1px solid #fff5;line-height:1;font-weight:700}
 .conditions button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.auto{font-size:.95rem;border:0;background:none;padding:.9rem 0 0}
-.auto span{font-size:.8rem;color:#d6d6dc;padding:.32rem .54rem;border-radius:2px;background:#ffffff30;text-transform:uppercase}
-.auto[aria-pressed=true] span{color:var(--ink);background:var(--gold)}
+.drive-hint{display:inline-flex;gap:.36em;align-items:center;font-weight:700;font-size:clamp(.81rem,1.2vw,1rem);color:white;white-space:nowrap}
+.drive-hint kbd,.drive-hint strong{font:700 1.12em/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:.3em .5em;border-radius:4px;background:var(--gold);color:var(--ink);box-shadow:0 2px 0 #a07700}
+.drive-hint strong{display:none}
+@media (pointer:coarse),(hover:none){
+  .drive-hint kbd{display:none}
+  .drive-hint strong{display:inline}
+}
 .options,.race-actions{margin-top:1.6rem}
 .race-actions{gap:1rem;padding-left:5px}
 .race-actions .action{min-width:155px;pointer-events:auto}
@@ -430,7 +434,6 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .race-actions .action{min-width:116px}
   .options,.race-actions{margin-top:1rem}
   .conditions button{font-size:.94rem;padding:.7rem .95rem}
-  .auto{font-size:.88rem;padding-top:.6rem}
   .touch-tip{max-width:32ch;margin-top:.9rem;font-size:.85rem}
   .game-bar{gap:.45rem}
   .game-icon{width:40px;height:40px}
@@ -462,8 +465,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .race-copy p{font-size:.9rem;max-width:55ch}
   .options{display:flex;align-items:center;gap:16px}
   .options,.race-actions{margin-top:.8rem}
-  .conditions button,.auto{font-size:.83rem;padding:.55rem}
-  .auto{padding:0}
+  .conditions button{font-size:.83rem;padding:.55rem}
   .touch-tip{font-size:.8rem;margin-top:.6rem;max-width:100%}
   .race-actions .action{min-height:38px;padding:.6rem 1.2rem;min-width:110px}
   .speedo{font-size:.82rem;bottom:15px;right:26%;min-width:6.4em}
@@ -562,7 +564,6 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 #game #race-tip:empty{display:none}
 .options,.race-actions,.keys{margin-top:1.2rem}
 .options{display:flex;gap:1.1rem;align-items:center}
-.auto{padding:0}
 #scorecard{width:min(440px,100%);background:#0e1521eb;border-top:3px solid var(--gold);padding:1.14rem 1.22rem .95rem}
 .card-data,.tool-top,.graphics-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .card-data{margin:0}
@@ -586,7 +587,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 @media(max-width:1050px){
  .race-copy{width:49vw}
  .options{gap:.8rem}
- .auto,.conditions button{font-size:.91rem}
+ .conditions button{font-size:.91rem}
  .conditions button{padding:.75rem .9rem}
 }
 @media(max-width:780px){
@@ -601,9 +602,8 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
  .race-copy p{font-size:.93rem}
  .options,.race-actions{margin-top:.8rem}
  .options{gap:.65rem;flex-wrap:wrap}
- .conditions button,.auto{font-size:.83rem;gap:.4rem}
+ .conditions button{font-size:.83rem;gap:.4rem}
  .conditions button{padding:.68rem .8rem}
- .auto span{font-size:.73rem;padding:.3rem .36rem}
  .touch-tip{margin-top:.7rem;font-size:.78rem}
  .race-actions .action{min-height:44px;padding-block:.66rem}
  #scorecard{padding:.8rem .9rem}
@@ -619,7 +619,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
  .race-logo .flag{display:none}
  .game-icon,#game .toolbox{width:36px;height:36px}
  .options{gap:7px}
- .auto,.conditions button{font-size:.78rem}
+ .conditions button{font-size:.78rem}
  .conditions button{padding:.6rem .5rem}
  #game-panel .action{font-size:.85rem;padding-inline:.53rem}
 }
@@ -643,7 +643,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 }
 @media(max-height:380px) and (orientation:landscape), (max-width:650px) and (orientation:landscape){
  #race-tip{font-size:.8rem}
- .conditions button,.auto{font-size:.79rem}
+ .conditions button{font-size:.79rem}
  .conditions button{padding:.56rem}
  #game-panel .action{min-width:0;font-size:.86rem;padding-inline:.66rem}
  .race-actions{gap:.7rem}
