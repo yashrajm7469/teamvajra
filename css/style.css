@@ -131,8 +131,27 @@ figcaption{position:absolute;top:100%;right:0;margin-top:.6rem;font-size:.83rem;
 .department-title{margin-top:3.4rem;margin-bottom:1.25rem;transform:skewX(-8deg);width:fit-content}
 .dept,.gallery{grid-template-columns:repeat(3,1fr)}
 .dept .caption b{font-size:1.5rem}
-.advisor{margin-top:1.5rem}
-.advisor strong{margin-left:.8em;color:var(--ink)}
+.faculty{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.faculty .photo{display:flex;align-items:center;aspect-ratio:auto;background:var(--ink)}
+.faculty .photo::after{background:repeating-linear-gradient(115deg,#fff0 0 10px,#fff1 10px 16px);clip-path:polygon(85% 100%,100% 0,100% 100%);pointer-events:none}
+.faculty .photo img{width:clamp(100px,10vw,150px);aspect-ratio:9/11;height:auto;flex:none;object-position:50% 0;transform-origin:50% 0}
+.faculty .caption{position:static;padding:.9rem 3rem .9rem clamp(1rem,2vw,2.25rem)}
+.faculty .caption small{font-size:clamp(.72rem,.92vw,.88rem);letter-spacing:.08em;text-wrap:balance;line-height:1.35}
+.faculty .caption b{font-size:clamp(1.5rem,2.55vw,2.7rem)}
+.faculty .enlarge{background:transparent}
+.faculty .photo:hover .enlarge{background:var(--gold)}
+@media(max-width:1140px){
+  .faculty{gap:1rem;margin-bottom:1rem}
+  .faculty .enlarge{right:.25rem;top:.25rem}
+  .faculty .caption{padding-right:2.25rem}
+}
+@media(max-width:740px){
+  .faculty{grid-template-columns:1fr;gap:.7rem;margin-bottom:.7rem}
+  .faculty .photo img{width:clamp(82px,24vw,114px)}
+  .faculty .caption{padding:.7rem 2rem .7rem .9rem}
+  .faculty .caption b{font-size:clamp(1.25rem,5.9vw,1.75rem)}
+  .faculty .caption small{font-size:.69rem;letter-spacing:.06em}
+}
 .gallery .photo{aspect-ratio:1.55}
 .gallery .photo.cad img{object-fit:contain;background:#f9f9f9;mix-blend-mode:multiply}
 .gallery .caption{bottom:.85rem;left:1rem}
@@ -288,7 +307,6 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .brand span{font-size:1.3rem}
   .caption b,.dept .caption b{font-size:1.14rem}
   .caption{left:.55rem}
-  .advisor strong{display:block;margin-left:0}
 }
 @media(max-width:365px){
   .brand img{width:43px}
@@ -328,8 +346,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .hero-text p{max-width:38vw}
 }
 
-.team-footer{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.joint{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;text-align:left}
+.joint{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;text-align:left;margin-top:1.5rem}
 .joint:hover{text-decoration:underline}
 #game{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#10131a;color:white;user-select:none;-webkit-user-select:none;overflow:hidden}
 #game[open]{animation:none}

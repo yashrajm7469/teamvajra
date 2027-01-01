@@ -49,7 +49,7 @@ The first two roster entries are the captain and manager. If membership changes,
 ## Controls
 
 - **3D kart** — Drag to rotate, or focus the canvas and use the arrow keys. Switch between **Bodywork** and **Chassis**. The circular button restores the starting angle. **Rev engine** plays a short synthesized sound.
-- **Photos** — The team section contains the two leaders, the full team and six department photos. Select the group photo button to see Manufacturing and Steering together. The gallery contains six separate CAD views. Open a photo and swipe or use the left and right arrow keys. Press Escape to close.
+- **Photos** — The team section shows the Mechanical Engineering HOD and faculty advisor above the captain, manager, full team and six department photos. Select the group photo button to see Manufacturing and Steering together. The gallery contains six separate CAD views. Open a photo and swipe or use the left and right arrow keys. Press Escape to close.
 
 ## Vajra Sprint
 

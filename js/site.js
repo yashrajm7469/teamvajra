@@ -82,6 +82,10 @@
     $('#names').append(item);
   });
   $('#roster').addEventListener('click', () => $('#members').showModal());
+  const faculty = [
+    ['mhaske','Dr. M.S. Mhaske','HOD, Mechanical Engineering'],
+    ['kabudke','Dr. P.D. Kabudke','Faculty Advisor']
+  ];
   const leaders = [
     ['aniket','Aniket Parkhe','Team captain'],
     ['om','Om Kotkar','Team manager'],
@@ -95,7 +99,7 @@
     ['documentation','Documentation','Records design decisions, calculations, costs and competition submissions.'],
     ['media','Social media','Films workshop sessions and introduces the people behind the kart.']
   ];
-  const teamAlbum = [['workshop','Manufacturing & steering','The two groups work together on fit and alignment.'], ...leaders, ...departments];
+  const teamAlbum = [['workshop','Manufacturing & steering','The two groups work together on fit and alignment.'], ...faculty, ...leaders, ...departments];
   const cad = [
     ['image4','Kart assembly','The single-seater in SOLIDWORKS.'],
     ['image5','Four views','Side, front, plan and isometric views of the assembly.'],
@@ -120,14 +124,14 @@
     items.forEach(([key,title,detail], i) => {
       const button = document.createElement('button');
       button.className = 'photo'+(items === cad ? ' cad' : '');
-      button.setAttribute('aria-label','View '+title);
+      button.setAttribute('aria-label','View '+title+(items === faculty ? ', '+detail : ''));
       const img = new Image();
       img.loading = 'lazy';
       img.alt = title;
       img.src = photoURL(key);
       const caption = document.createElement('span');
       caption.className = 'caption';
-      if (items === leaders) {
+      if (items === leaders || items === faculty) {
         const role = document.createElement('small');
         role.textContent = detail;
         caption.append(role);
@@ -145,6 +149,7 @@
       parent.append(button);
     });
   }
+  renderPhotos($('#faculty'),faculty);
   renderPhotos($('#leaders'),leaders);
   renderPhotos($('#departments'),departments);
   renderPhotos($('#gallery-grid'),cad);
