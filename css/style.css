@@ -63,8 +63,11 @@ nav a:is([aria-current],:hover)::after{transform:scaleX(1) skewX(-20deg)}
 .flag{width:2.1em;height:1.18em;flex-shrink:0;transform:skewX(-14deg);overflow:visible}
 h1{width:min(34.3vw,574px);margin:clamp(1.3rem,1.8vw,2rem) 0 clamp(1.2rem,1.7vw,1.85rem) -.26vw;line-height:0;color:#0b0c0e}
 .title-art{width:100%;overflow:visible}
-.hero-text p{color:var(--muted);font-size:clamp(1.04rem,1.38vw,1.48rem);line-height:1.5;letter-spacing:-.015em}
-.hero-text strong{color:var(--ink)}
+.college{display:flex;align-items:center;gap:.68em;color:var(--muted);font-size:clamp(1rem,1.38vw,1.48rem);line-height:1.4;letter-spacing:-.015em}
+.college img{width:3.2em;height:auto;flex:none;mix-blend-mode:multiply}
+.college strong,.college .department{display:block;text-wrap:balance}
+.college strong{color:var(--ink)}
+.college .department{font-size:.95em}
 .actions{gap:1.25rem;margin:clamp(1.75rem,2.35vw,2.5rem) 0 0 5px}
 .hero-art{position:absolute;z-index:0;inset:0 -7.5% 0 37%;pointer-events:none}
 .speed{position:absolute;inset:0 0 0 auto;width:112%;height:100%;color:#141417;overflow:visible}
@@ -196,7 +199,6 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   nav{gap:1.7rem}
   .hero-inner{min-height:49vw}
   .hero-art{left:39%;right:-6%}
-  .hero-text p{font-size:1rem}
   .actions{gap:.95rem}
   .action{padding-inline:1.25rem;min-height:48px;font-size:1rem}
   .play{min-height:44px}
@@ -224,7 +226,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .hero-inner{min-height:490px}
   .hero-art{left:41%}
   .hero-text .kicker{font-size:.81rem}
-  .hero-text p{max-width:315px}
+  .college{max-width:42vw;font-size:clamp(.875rem,1.74vw,1rem)}
   .hero-text .action{padding-inline:1.04rem;font-size:.95rem}
   .floor{top:80%}
   .metrics>div{gap:.6rem}
@@ -252,7 +254,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .hero-art{position:relative;inset:auto;margin:.65rem -6.2% 0;aspect-ratio:1.65}
   .hero-text .kicker{font-size:.85rem;letter-spacing:.09em}
   h1{margin:1.2rem 0 1rem -1vw;width:min(73vw,380px)}
-  .hero-text p{font-size:1rem;max-width:none;line-height:1.47}
+  .college{font-size:clamp(.875rem,3.86vw,1rem);max-width:none;gap:.55em}
   .actions{margin-top:1.3rem}
   .hero-text .action{font-size:1rem;padding-inline:1.2rem}
   .racer{width:89%;left:6.7%;translate:0 -51%}
@@ -299,7 +301,6 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 @media(max-width:420px){
   .hero-text .action{padding-inline:4.2vw;font-size:.93rem;gap:.4rem;min-height:44px}
   .hero-text .kicker{letter-spacing:.065em}
-  .hero-text p{font-size:.94rem}
   .metrics>div{padding-left:8%;gap:.65rem}
   .metrics span{font-size:.69rem}
   .topbar .play{padding-inline:.85rem}
@@ -342,8 +343,10 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 @media(max-width:365px){
   .hero-text .action{padding-inline:.7rem}
 }
-@media(min-width:741px) and (max-width:1100px){
-  .hero-text p{max-width:38vw}
+@media(max-width:350px){
+  .topbar .play{padding-inline:.55rem}
+  .actions{gap:.75rem}
+  .hero-text .action{padding-inline:.5rem;gap:.3rem;font-size:.79rem}
 }
 
 .joint{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;text-align:left;margin-top:1.5rem}
