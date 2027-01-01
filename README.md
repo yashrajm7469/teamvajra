@@ -4,7 +4,7 @@ This is a static website for the student go-kart team of Pravara Rural Engineeri
 
 ## Open the site
 
-Extract the ZIP and open `index.html` in a current browser. The site uses local files and needs no installation, server, API key or build command. Keep the folders next to `index.html`.
+[Visit Team Vajra](https://yashrajm7469.github.io/teamvajra/). GitHub Pages serves this static site without a build step or API key. For a local preview, extract the ZIP, open a terminal in the directory containing `index.html` and run `python -m http.server 8000 --bind 127.0.0.1`. Open [the preview](http://127.0.0.1:8000/). Serving over HTTP avoids browser restrictions on local files, including integrity checks and captions.
 
 The homepage opens with a short Team Vajra starting-light animation. Tap anywhere or press Escape to skip it. Direct section links, the standalone game and browsers set to reduce motion go straight to the content.
 
@@ -28,6 +28,21 @@ The site does not send scores or preferences to a server. The policy disables sc
 
 Keep sensitive data and credentials out of this public repository. Browser storage is editable, so personal bests are for casual play. After an update, test the photo viewer, kart, iMT demo, video, sponsor links and both game entry points and check the browser console for policy errors.
 
+### Integrity checks
+
+The browser checks each linked stylesheet and executable script against its SHA-384 integrity value. Only the homepage and game allow JavaScript. The other pages use HTML links and CSS animations. Their JSON-LD blocks contain structured data only. Protect repository access too. An editor who can change the HTML can also change the integrity values.
+
+After editing a linked stylesheet, JavaScript file, page title or description, run `node tools/prepare-site.mjs` from the repository root with Node.js 18 or newer. Run `node tools/prepare-site.mjs --check` to verify the generated tags. Commit the updated HTML with the assets. Keep CSS and JavaScript line endings as LF. The helper is for maintainers and uses no external packages.
+
+## Search and custom domain
+
+The canonical links, social previews, structured data and [sitemap](sitemap.xml) use the GitHub Pages project address until a custom domain is configured. The team banner in `assets/images/share.jpg` is the link preview. The file `robots.txt` is ready for a site served at a domain root. Crawlers look at the host root for that file, so the copy in a project subdirectory does not control the rest of the GitHub Pages host.
+
+1. After registering the domain, [verify ownership in GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) with the requested TXT record. Keep the verification record.
+2. Add the verified domain under **Repository settings → Pages → Custom domain** before pointing web traffic to GitHub. Follow the [GitHub Pages DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Avoid wildcard records.
+3. Confirm the domain resolves, wait for the certificate and select **Enforce HTTPS**. Pull the updated branch, including the GitHub-created `CNAME` file. Run `node tools/prepare-site.mjs`, check the generated URLs and commit the updated files. The helper reads the domain from `CNAME`. It never changes DNS or GitHub settings.
+4. Verify the new property in [Google Search Console](https://search.google.com/search-console/) and submit its `/sitemap.xml`. Check the four public URLs, including the game. The sitemap lists pages for discovery and cannot guarantee indexing or ranking.
+
 ## Publish with GitHub Pages
 
 **Updating the previous version?** Replace all website files together, including `sponsors.html`, `reels.html` and the full `js`, `css` and `assets` folders. Include `play.html` if you want a direct link to the game. Keep any custom domain file or unrelated project files.
@@ -36,7 +51,7 @@ Keep sensitive data and credentials out of this public repository. Browser stora
 
 1. Sign in to GitHub and create a repository, for example `team-vajra`. Use a public repository if you have GitHub Free. Confirm that all names, photographs and artwork are cleared for public use.
 2. Open the repository and choose **Add file → Upload files**. In a new, empty repository you can use the **uploading an existing file** link instead.
-3. Drag in the extracted `index.html`, `play.html`, `sponsors.html`, `reels.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
+3. Drag in the extracted `index.html`, `play.html`, `sponsors.html`, `reels.html`, `assets`, `css`, `js`, `tools`, `robots.txt`, `sitemap.xml`, `.gitattributes` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
 4. Under **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose **main** and **/(root)**, then select **Save**.
 5. When GitHub finishes deploying, open **Settings → Pages → Visit site**. A project repository named `team-vajra` normally appears at `https://YOUR-USERNAME.github.io/team-vajra/`.
 
@@ -48,7 +63,9 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 
 | Location | What to edit |
 | --- | --- |
-| `index.html` | Navigation, college name, design figures, sponsorship text, team email, site credit and social links |
+| `index.html` | Navigation, college name, design figures, sponsorship text, team email and social links |
+| `index.html`, `sponsors.html`, `reels.html` | Footer credit and guidance line |
+| `tools/prepare-site.mjs` | Search metadata, domain handling, sitemap and integrity values |
 | `play.html` | Direct entry for the game. It shares the same JavaScript, CSS and fonts as the website. |
 | `sponsors.html` | Funding breakdown, branding, packages, in-kind support and team contact details |
 | `reels.html`, `css/reels.css` | Instagram profile, Reels links, the animated phone and the homepage banner |

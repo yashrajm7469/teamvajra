@@ -174,9 +174,15 @@ footer a{gap:.55rem;font-weight:700}
 footer .brand{margin-right:auto}
 footer .credit{border-top:1px solid #414141;padding-block:1.4rem;justify-content:space-between;color:#c6c6c6;font-size:.86rem}
 footer .credit span{display:block;color:#a7a8ab;font-size:.8125rem}
-.site-credit{font-size:.9375rem}
-.site-credit::before{content:"";display:inline-block;width:.22rem;height:.8em;margin-right:.8rem;transform:skewX(-20deg);background:var(--gold);box-shadow:.34rem 0 var(--gold)}
-.site-credit strong{color:var(--gold);white-space:nowrap}
+.site-credit{position:relative;padding-left:1.4rem;font-size:clamp(1.08rem,1.35vw,1.24rem);line-height:1.35;color:#f4f4f4}
+.site-credit::before{content:"";position:absolute;left:.14rem;top:.28em;width:.22rem;height:.88em;transform:skewX(-20deg);background:var(--gold);box-shadow:.34rem 0 var(--gold)}
+.site-credit strong{color:var(--gold);white-space:nowrap;font-size:1.08em}
+.site-credit small{display:block;font-size:.875rem;line-height:1.45;margin-top:.23rem;color:#c7c9cc}
+.site-credit small b{white-space:nowrap;color:#eee;font-weight:700}
+@media(max-width:370px){
+  .site-credit{font-size:1rem;padding-left:1.2rem}
+  .site-credit small{font-size:.8125rem}
+}
 dialog{padding:0;border:0;color:var(--ink);max-height:95dvh;max-width:94vw;overscroll-behavior:contain}
 dialog[open]{animation:enter .24s ease-out both}
 dialog::backdrop{background:#08090af0}
@@ -438,6 +444,9 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 #sound-toggle[aria-pressed=true] .cross,#sound-toggle[aria-pressed=false] .wave{display:none}
 .race-logo{margin-right:auto;color:white;display:flex;align-items:center;gap:.75rem;font:700 clamp(1.35rem,2.1vw,2rem)/1 var(--display);text-transform:uppercase;transform:skewX(-9deg);text-shadow:0 2px 12px #0007}
 .race-logo .flag{color:var(--gold);width:1.5em}
+h1.race-logo{margin:0 auto 0 0;width:auto}
+.race-logo a{display:flex;align-items:center;gap:inherit}
+.race-logo a:hover{color:var(--gold)}
 #game:has(#hud:not([hidden])) .race-logo{display:none}
 #game-panel{background:linear-gradient(90deg,#070a11f7,#0d1018d6 28%,#0d10183b 57%,transparent 80%);pointer-events:auto;display:flex;align-items:center;overflow:auto;padding:4.5rem 6vw 2rem}
 .race-copy{width:min(560px,48vw);margin-block:auto}
