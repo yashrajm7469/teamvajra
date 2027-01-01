@@ -22,7 +22,7 @@
     }
   });
   const links = all('nav a');
-  const sections = links.map(link => $(link.hash || '#partners'));
+  const sections = links.map(link => $(link.dataset.section || link.hash));
   function highlight() {
     const marker = Math.min(200, innerHeight * .32);
     let current = sections.reduce((n,s,i) => s.getBoundingClientRect().top <= marker ? i : n,0);

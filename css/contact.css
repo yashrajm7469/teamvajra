@@ -1,0 +1,25 @@
+/* The same two contact routes work with or without JavaScript. */
+.reach{display:flex;align-items:stretch;gap:.6rem}
+.reach a{min-height:46px;display:flex;align-items:center;justify-content:center;gap:.48rem;padding:.72rem 1rem;background:var(--ink);color:white;line-height:1.2;font-size:1rem;font-weight:700;transition:transform .2s,background .2s,color .2s}
+.reach .chat{background:#096847}
+.reach .icon{width:1.32em;height:1.32em}
+.reach a:focus-visible,.reach a:hover{transform:translateY(-2px);background:white;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+.reach .chat:is(:hover,:focus-visible){background:#084f38;color:white}
+.reach a:active{transform:translateY(1px)}
+.reach.full{flex-direction:column;flex-shrink:0;gap:.8rem}
+.reach.full a{padding:1.04rem 1.6rem 1.04rem 1.2rem;gap:.96rem;justify-content:flex-start}
+.reach.full .icon{width:2rem;height:2rem}
+.reach.full small{display:block;font-weight:400;margin-top:.25rem;font-size:.98rem;overflow-wrap:anywhere}
+.reach.quick{margin-top:1.2rem;gap:1.45rem}
+.reach.quick a,.reach.quick a:hover{background:none;color:var(--ink);box-shadow:none;padding:0}
+.reach.quick a:hover{text-decoration:underline;text-underline-offset:.2em}
+.reach.quick .chat{color:#086746}
+@media(max-width:760px){
+  .reach.full{width:min(100%,24rem)}
+  .reach.full a{padding:.95rem;gap:.65rem}
+  .reach.full .icon{width:1.6rem;height:1.6rem}
+}
+@media(max-width:355px){
+  .reach.full a{padding:.82rem .55rem}
+  .reach.full small{font-size:.88rem}
+}

@@ -12,7 +12,9 @@ The homepage opens with a short Team Vajra starting-light animation. Tap anywher
 
 Choose **Innovation** for the Yamaha R15 V2 specifications and engine image. The **iMT paddle shifter** section includes the proposed control diagram, a six-gear demonstration and a short narrated video with optional English captions. The demo illustrates the sequence while the physical system is under development. Serve the site over HTTP or HTTPS for caption support. Some browsers restrict local caption files.
 
-Select **Partners** to open `sponsors.html`. Each package opens a draft in the visitor’s email app. The page also welcomes contributions of parts and services. It does not collect payments.
+Select **Partners** to open `sponsors.html`. Each package offers WhatsApp and email. Both options prepare a draft for the chosen package. Visitors decide whether to send it. The page also welcomes contributions of parts and services. It does not collect payments.
+
+Choose **Reels** to see the Instagram feature in `reels.html`. The animated artwork, play button and homepage banner link to the team’s Instagram Reels tab. The handle opens the main profile. All images load locally and the animation respects reduced motion settings.
 
 ## Play Vajra Sprint
 
@@ -20,7 +22,7 @@ Open `play.html` or press **Play game**. Select **Start race** for two laps or *
 
 ## Security and privacy
 
-All three public pages use a Content Security Policy. Keep the policy immediately after the character encoding on each page, before any resources load. Keep scripts, stylesheets, fonts, images, video and captions on the same origin. Use external JavaScript files and event listeners. For dynamic content, create elements and assign plain text with `textContent`.
+All four public pages use a Content Security Policy. Keep the policy immediately after the character encoding on each page, before any resources load. Keep scripts, stylesheets, fonts, images, video and captions on the same origin. Use external JavaScript files and event listeners. For dynamic content, create elements and assign plain text with `textContent`.
 
 The site does not send scores or preferences to a server. The policy disables script-initiated network connections, form submissions, embedded frames and plugins. A no-referrer policy keeps the page URL out of outgoing referrer headers. Email and social links still open when a visitor chooses them.
 
@@ -28,13 +30,13 @@ Keep sensitive data and credentials out of this public repository. Browser stora
 
 ## Publish with GitHub Pages
 
-**Updating the previous version?** Replace all website files together, including `sponsors.html` and the full `js`, `css` and `assets` folders. Include `play.html` if you want a direct link to the game. Keep any custom domain file or unrelated project files.
+**Updating the previous version?** Replace all website files together, including `sponsors.html`, `reels.html` and the full `js`, `css` and `assets` folders. Include `play.html` if you want a direct link to the game. Keep any custom domain file or unrelated project files.
 
 **First upload**
 
 1. Sign in to GitHub and create a repository, for example `team-vajra`. Use a public repository if you have GitHub Free. Confirm that all names, photographs and artwork are cleared for public use.
 2. Open the repository and choose **Add file → Upload files**. In a new, empty repository you can use the **uploading an existing file** link instead.
-3. Drag in the extracted `index.html`, `play.html`, `sponsors.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
+3. Drag in the extracted `index.html`, `play.html`, `sponsors.html`, `reels.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
 4. Under **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose **main** and **/(root)**, then select **Save**.
 5. When GitHub finishes deploying, open **Settings → Pages → Visit site**. A project repository named `team-vajra` normally appears at `https://YOUR-USERNAME.github.io/team-vajra/`.
 
@@ -49,6 +51,8 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `index.html` | Navigation, college name, design figures, sponsorship text, team email, site credit and social links |
 | `play.html` | Direct entry for the game. It shares the same JavaScript, CSS and fonts as the website. |
 | `sponsors.html` | Funding breakdown, branding, packages, in-kind support and team contact details |
+| `reels.html`, `css/reels.css` | Instagram profile, Reels links, the animated phone and the homepage banner |
+| `css/contact.css` | Sponsor contact buttons on the homepage and sponsorship page |
 | `css/engineering.css`, `css/sponsors.css` | Engineering section, shift demonstration, video player and partner page layouts |
 | `assets/tech/` | Engine study, iMT diagram, video, WebVTT captions and sponsor artwork |
 | `css/style.css` | Colours, responsive layouts and motion. The main colour is `--gold`. |
@@ -67,7 +71,7 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `js/sound.js` | Engine pitch, tyre noise, wind, thunder, boost and race signals |
 | `js/game.js` | Game menus, keyboard and touch controls, timing and best times |
 
-The first two roster entries are the captain and manager. If membership changes, update the count in the homepage statistics and partnership copy too. The site uses the team email and the Instagram and YouTube handles from the team's materials. Update the sponsorship goal, budget and packages together when they change.
+The first two roster entries are the captain and manager. If membership changes, update the count in the homepage statistics and partnership copy too. The site uses the team email and the Instagram and YouTube handles from the team's materials. Update the sponsorship goal, budget and packages together when they change. If a sponsor contact changes, update both `index.html` and `sponsors.html`. WhatsApp links use the country code followed by the number, with digits only. Match the displayed number in the contact section to the URL. Keep the Instagram links in all three pages in sync.
 
 ## Controls
 

@@ -1,0 +1,106 @@
+/* Homepage link and Instagram feature share one lightweight, local mark. */
+.ig-mark{display:grid;place-items:center;aspect-ratio:1;border-radius:26%;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 95% at 20% 111%,#ffda57 10%,#ff9934 34%,transparent 69%),
+    radial-gradient(ellipse 85% 100% at 102% 104%,#fa1e67,transparent 76%),
+    linear-gradient(39deg,#ff552a 15%,#f21377 50%,#aa21c6 72%,#6441ec);
+  box-shadow:inset 0 2px 3px #fff9,inset 2px 0 8px #ffffff78,inset -2px -2px 4px #82033e55,0 2px #ca185c,1px 4px #ae145f,2px 6px #791349,5px 13px 16px #100c1666}
+.ig-mark .icon{width:89%;height:89%;stroke-width:1.75}
+.ig-mark::after{content:"";position:absolute;inset:-15% -60%;background:linear-gradient(109deg,transparent 39%,#fff5,transparent 60%);transform:translateX(-65%)}
+.social-strip{display:block;background:var(--gold);position:relative;isolation:isolate;overflow:hidden;color:var(--ink)}
+.social-strip::before,.social-strip::after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
+.social-strip::before{background:repeating-conic-gradient(#0001 0 25%, transparent 0 50%) 0 0/54px 54px;transform:skewX(-24deg) scale(1.18);mask-image:linear-gradient(95deg,#000,transparent 33%,transparent 66%,#000)}
+.social-strip::after{background:repeating-linear-gradient(113deg,transparent 0 10px,#151518 10px 25px);clip-path:polygon(96% 0,100% 0,100% 100%,calc(96% - 95px) 100%)}
+.social-strip .wrap{display:flex;align-items:center;gap:clamp(1.6rem,3.6vw,4.4rem);padding-block:clamp(3rem,4.5vw,5rem)}
+.social-strip .ig-mark{flex:none;width:clamp(5.4rem,9vw,10rem);transform:rotate(-11deg);transition:transform .4s ease-out}
+.social-strip .kicker{text-transform:none;font:700 clamp(1rem,1.42vw,1.3rem)/1.2 DM;letter-spacing:-.02em}
+.social-strip h2{margin:.55rem 0 0;line-height:1;font-size:clamp(2.7rem,5.5vw,5.6rem)}
+.social-strip .action{margin-left:auto;margin-right:3.4vw}
+.social-strip:focus-visible{outline-offset:-5px}
+.social-strip:is(:hover,:focus-visible) .ig-mark{transform:rotate(5deg) scale(1.05)}
+.social-strip:is(:hover,:focus-visible) .action::before{background:white}
+.social-strip:is(:hover,:focus-visible) .action,.social-strip:is(:hover,:focus-visible) .action .icon{color:var(--ink)}
+@media(min-width:931px) and (max-width:1200px){nav{gap:1.4vw}}
+@media(max-width:930px){nav.open{max-height:calc(100dvh - var(--head));overflow:auto}}
+@media(max-width:740px){
+  .social-strip .wrap{display:grid;grid-template-columns:23% 1fr;gap:1.6rem 5%;padding-block:2.5rem}
+  .social-strip .ig-mark{width:94%}
+  .social-strip .kicker{font-size:1rem}
+  .social-strip h2{font-size:clamp(1.86rem,8.6vw,3.5rem);margin-top:.35rem}
+  .social-strip .action{grid-column:1/-1;justify-self:start;margin-left:.32rem}
+  .social-strip::after{clip-path:polygon(100% 40%,100% 100%,calc(100% - 55px) 100%)}
+}
+/* Reels landing page */
+.reels-page .return{margin:0 1rem 0 auto;font-weight:bold}
+.reels-page .return:hover,.team-profile:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.3em}
+.reels-feature{isolation:isolate;position:relative;color:white;overflow:hidden;
+  background:radial-gradient(ellipse at 71% 51%,#343038,transparent 45%),linear-gradient(125deg,#0d0e10,#18181b 61%,#0c0d0e)}
+.reels-feature::before,.reels-feature::after{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none}
+.reels-feature::before{background:repeating-conic-gradient(#fff1 0 25%,transparent 0 50%) 0 0/90px 90px;transform:skewX(-23deg) scale(1.35);mask-image:linear-gradient(104deg,#0007,transparent 26%,transparent 42%,black)}
+.reels-feature::after{background:linear-gradient(115deg,transparent 0 58%,#ffcb00 58% 58.45%,transparent 58.45% 59.5%,#ffcb00 59.5% 61%,transparent 61% 61.8%,#ffcb00 61.8% 81%,transparent 81% 82%,#ffcb00 82% 82.7%,transparent 82.7%);mask-image:linear-gradient(105deg,transparent 39%,black 58%)}
+.reels-layout{display:grid;align-items:center;grid-template-columns:47% 53%;min-height:clamp(610px,calc(94svh - var(--head)),900px);padding-block:clamp(3.8rem,5vw,6rem)}
+.reels-copy{z-index:1}
+.reels-copy .kicker{color:var(--gold)}
+.reels-copy h1{color:white;width:auto;margin:1.7rem 0;font:700 clamp(4rem,9vw,9.4rem)/.88 var(--display);letter-spacing:-.04em;transform:skewX(-9deg);transform-origin:left bottom;text-transform:uppercase}
+.reels-copy h1 span{color:var(--gold)}
+.reels-copy p{font-size:clamp(1rem,1.4vw,1.3rem);color:#e9e9eb;max-width:38ch;line-height:1.6;margin-right:1.3rem}
+.reels-copy .action{margin:1.75rem 0 0 .4rem;min-height:58px;font-size:clamp(1.05rem,1.35vw,1.35rem)}
+.reels-copy .action .icon{width:1.35em;height:1.35em}
+.team-profile{display:flex;align-items:center;gap:.85rem;margin-top:1.9rem;width:fit-content;font-weight:700;font-size:clamp(1rem,1.34vw,1.25rem)}
+.team-profile span{display:grid;place-items:center;background:linear-gradient(35deg,#ffcf28,#fd217a,#8838eb);padding:3px;border-radius:50%}
+.team-profile img{border-radius:inherit;width:3.25rem;border:2px solid #111}
+.reels-art{display:block;position:relative;aspect-ratio:1.02;width:100%;max-width:710px;margin:auto;perspective:1250px}
+.showreel{position:absolute;inset:0;container-type:inline-size;isolation:isolate}
+.showreel::after{position:absolute;content:"";inset:91% 12% -2%;background:radial-gradient(ellipse,#0009,transparent 71%);z-index:-1}
+.team-shot,.handset,.showreel .ig-mark{position:absolute;transition:transform .45s cubic-bezier(.17,.82,.27,1)}
+.team-shot{width:42%;aspect-ratio:9/15;left:6%;top:15%;background:#17171b;border:.65cqw solid #46474c;border-radius:4cqw;overflow:hidden;box-shadow:-2cqw 3cqw 5cqw #0008;transform:rotate(-12deg)}
+.team-shot img{height:100%;object-fit:cover;object-position:21% 48%;filter:grayscale(1) contrast(1.12)}
+.team-shot::after{position:absolute;content:"";inset:0;background:linear-gradient(#0008,transparent 32%,transparent 72%,#000c)}
+.team-shot .icon{position:absolute;left:7%;top:6%;width:12%;height:7.2%;z-index:1}
+.handset{z-index:1;top:4%;left:28%;width:46%;aspect-ratio:1/1.94;padding:1.35%;border-radius:7cqw;
+  background:linear-gradient(134deg,#666 0%,#eee 10%,#18181e 23%,#666 44%,#eee 69%,#27272e 84%,#888);
+  box-shadow:inset .15cqw .15cqw .32cqw #fff8,.3cqw 0 #656266,.65cqw .3cqw #393940,.98cqw .55cqw #141417,1.8cqw 3.4cqw 5.5cqw #0504079e;
+  transform:rotate(7deg) rotateY(-8deg)}
+.display{position:relative;isolation:isolate;width:100%;height:100%;border:.8cqw solid #08080a;border-radius:5.8cqw;background:linear-gradient(#18191d,#050508 33%,#222226 79%,#08080a);overflow:hidden}
+.display::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 3%,#faca00 3% 6%,transparent 6% 8%,#ffcb00 8% 35%);clip-path:polygon(0 55%,100% 30%,100% 70%,0 89%);z-index:-1}
+.camera{height:3.5%;width:27%;margin:3% auto;border-radius:20px;background:#030303}
+.poster-title{position:absolute;top:14%;left:5%;font:700 17.2cqw/.9 var(--display);text-transform:uppercase;letter-spacing:-.055em;transform:skewX(-10deg)}
+.display img{position:absolute;left:-47%;bottom:12%;width:181%;max-width:none;transform:rotate(-5deg)}
+.play-mark{display:grid;place-items:center;width:26%;aspect-ratio:1;position:absolute;left:37%;top:43%;background:#171719b8;color:white;border:2px solid white;border-radius:50%}
+.play-mark svg{width:54%;margin-left:7%}
+.account{position:absolute;width:100%;bottom:4%;text-align:center;font:700 3cqw/1 DM}
+.showreel .ig-mark{z-index:2;top:35%;right:-1%;width:32%;transform:rotate(12deg) rotateY(-13deg);box-shadow:inset 0 .4cqw .6cqw #fff9,inset .3cqw 0 1.2cqw #ffffff78,inset -.4cqw -.45cqw .85cqw #82033e66,0 .5cqw #c12072,-.28cqw 1cqw #a20e53,-.52cqw 1.5cqw #830e50,-.65cqw 1.9cqw #59193d,-1.6cqw 3.5cqw 4cqw #09041266}
+.reels-page footer{border-top:1px solid #36363b}
+@media(prefers-reduced-motion:no-preference){
+  .reels-copy{animation:enter .55s ease-out backwards}
+  .showreel{animation:phone-arrival .82s cubic-bezier(.16,.85,.22,1) backwards}
+  .showreel .ig-mark{animation:ig-arrival .9s .23s cubic-bezier(.12,.85,.2,1.2) backwards,ig-lift 2.9s 1.2s ease-in-out}
+  .ig-mark::after{animation:ig-gloss 1.5s .8s ease-out}
+  .reels-art:is(:hover,:focus-visible) .handset{transform:rotate(3deg) translateY(-2%)}
+  .reels-art:is(:hover,:focus-visible) .team-shot{transform:rotate(-16deg) translateX(-6%)}
+  .reels-art:is(:hover,:focus-visible) .ig-mark{transform:rotate(5deg) rotateY(0) scale(1.065)}
+  .reels-art:is(:hover,:focus-visible) .play-mark{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+}
+@keyframes phone-arrival{from{transform:translateX(25%) rotateY(-30deg);opacity:.05}}
+@keyframes ig-arrival{from{transform:translateX(85%) rotate(45deg) scale(.68);opacity:0}}
+@keyframes ig-lift{50%{translate:0 -7%}}
+@keyframes ig-gloss{to{transform:translateX(65%)}}
+@media(max-width:820px){
+  .reels-layout{grid-template-columns:1fr;gap:1.75rem;padding-block:3rem 2rem;max-width:585px}
+  .reels-copy h1{font-size:clamp(3.8rem,17vw,7rem);margin-block:1rem 1.25rem}
+  .reels-copy .action{margin-top:1.3rem;min-height:50px}
+  .reels-copy p{margin-right:0;max-width:43ch}
+  .reels-feature::after{inset:37% 0 0;mask-image:linear-gradient(transparent 0%,#000 32%);background-position:50% 100%;background-size:162% 100%}
+  .team-profile{margin-top:1.25rem}
+  .team-profile img{width:2.5rem}
+  .reels-page footer a:nth-child(2){flex-basis:auto}
+  .reels-art{max-width:450px}
+}
+@media(max-width:620px){
+  .reels-page .return{display:none}
+  .reels-copy .kicker{font-size:.87rem}
+  .reels-layout{gap:1.4rem;padding-block:2.45rem 1.3rem}
+}
+@media(max-width:370px){
+  .reels-copy h1{font-size:16.5vw}
+  .reels-copy .action{font-size:.97rem;padding-inline:1rem}
+}
