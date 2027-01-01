@@ -4,7 +4,7 @@ This is a static website for the student go-kart team of Pravara Rural Engineeri
 
 ## Open the site
 
-[Visit Team Vajra](https://yashrajm7469.github.io/teamvajra/). GitHub Pages serves this static site without a build step or API key. For a local preview, extract the ZIP, open a terminal in the directory containing `index.html` and run `python -m http.server 8000 --bind 127.0.0.1`. Open [the preview](http://127.0.0.1:8000/). Serving over HTTP avoids browser restrictions on local files, including integrity checks and captions.
+[Visit Team Vajra](https://precteamvajra.online/). GitHub Pages serves this static site without a build step or API key. For a local preview, extract the ZIP, open a terminal in the directory containing `index.html` and run `python -m http.server 8000 --bind 127.0.0.1`. Open [the preview](http://127.0.0.1:8000/). Serving over HTTP avoids browser restrictions on local files, including integrity checks and captions.
 
 The homepage opens with a short Team Vajra starting-light animation. Tap anywhere or press Escape to skip it. Direct section links, the standalone game and browsers set to reduce motion go straight to the content.
 
@@ -36,7 +36,9 @@ After editing a linked stylesheet, JavaScript file, page title or description, r
 
 ## Search and custom domain
 
-The canonical links, social previews, structured data and [sitemap](sitemap.xml) use the GitHub Pages project address until a custom domain is configured. The team banner in `assets/images/share.jpg` is the link preview. The file `robots.txt` is ready for a site served at a domain root. Crawlers look at the host root for that file, so the copy in a project subdirectory does not control the rest of the GitHub Pages host.
+The primary address is [precteamvajra.online](https://precteamvajra.online/). The canonical links, social previews, structured data, [sitemap](https://precteamvajra.online/sitemap.xml) and [robots.txt](https://precteamvajra.online/robots.txt) use this address. The team banner in `assets/images/share.jpg` is the link preview. Keep the GitHub Pages verification TXT record in Hostinger. Preserve the `CNAME` file when updating the site.
+
+### If you move to another domain
 
 1. After registering the domain, [verify ownership in GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) with the requested TXT record. Keep the verification record.
 2. Add the verified domain under **Repository settings → Pages → Custom domain** before pointing web traffic to GitHub. Follow the [GitHub Pages DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Avoid wildcard records.
