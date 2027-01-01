@@ -25,7 +25,7 @@
       if(!motion.matches)entry.target.classList.add('arrive');
     }
   },{rootMargin:'0px 0px -5% 0px'});
-  document.querySelectorAll('.metrics>div,.tech,.viewer,.section-head,.department-title,.photo,.race-promo,.route,#partners>div').forEach(node=>{
+  document.querySelectorAll('.metrics>div,.tech,.viewer,.motor-copy,.power-photo,.imt-copy,.diagram,.section-head,.department-title,.photo,.race-promo,.route,#partners>div').forEach(node=>{
     const siblings=node.parentElement.children;
     const n=Array.prototype.indexOf.call(siblings,node);
     if(node.matches('.photo,.metrics>div'))node.style.setProperty('--wait',(n%4)*65+'ms');

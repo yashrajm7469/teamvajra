@@ -22,7 +22,7 @@
     }
   });
   const links = all('nav a');
-  const sections = links.map(link => $(link.hash));
+  const sections = links.map(link => $(link.hash || '#partners'));
   function highlight() {
     const marker = Math.min(200, innerHeight * .32);
     let current = sections.reduce((n,s,i) => s.getBoundingClientRect().top <= marker ? i : n,0);
@@ -108,7 +108,11 @@
     ['image22','Rear brake disc','The drilled stainless steel rotor.'],
     ['image27','Pedal assembly','The pedal and mounting bracket design.']
   ];
-  const photoURL = key => key.startsWith('image') ? 'assets/images/'+key+'.png' : 'assets/team/'+key+'.webp';
+  const engineering=[
+    ['engine','Engine study','Side view of the engine model.'],
+    ['imt','iMT paddle shifter','Proposed controller, RPM sensor and two linear actuators.']
+  ];
+  const photoURL = key => key==='engine'||key==='imt' ? 'assets/tech/'+key+'.webp' : key.startsWith('image') ? 'assets/images/'+key+'.png' : 'assets/team/'+key+'.webp';
   let slides, index;
   const box = $('#lightbox');
   function expandIcon() {
@@ -135,7 +139,7 @@
     index = (i+slides.length)%slides.length;
     const [key,title,detail] = slides[index];
     $('#large-photo').src = photoURL(key);
-    $('#large-photo').alt = title;
+    $('#large-photo').alt = slides===engineering ? all('[data-tech] img')[index].alt : title;
     $('#photo-title').textContent = title;
     $('#photo-desc').textContent = detail;
   }
@@ -205,6 +209,50 @@
       if (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom) dialog.close();
     });
   });
+
+  // Engine study and iMT illustration share the accessible image viewer.
+  for(const button of all('[data-tech]')){
+    button.onclick=()=>{
+      slides=engineering;
+      showPhoto(Number(button.dataset.tech));
+      box.showModal();
+    };
+  }
+  const film=$('#film'),video=film.querySelector('video');
+  $('#watch-film').onclick=()=>{
+    film.showModal();
+    video.play().catch(()=>{}); // Native controls remain available if a browser blocks autoplay.
+  };
+  film.addEventListener('close',()=>video.pause());
+
+  // A conceptual shift sequence only. No measured shift times or telemetry.
+  const up=$('#shift-up'),down=$('#shift-down'),status=$('#shift-status');
+  let gear=2,busy=false;
+  function shift(step){
+    if(busy||gear+step<1||gear+step>6)return;
+    const target=gear+step;
+    const phases=['Reading engine RPM','Releasing the clutch','Selecting gear '+target,'Re-engaging the clutch'];
+    const finish=()=>{
+      gear=target;
+      $('#selected-gear').textContent=gear;
+      status.textContent='Gear '+gear+' engaged. '+(gear===6?'Tap − to shift down.':gear===1?'Tap + to shift up.':'');
+      up.disabled=gear===6;down.disabled=gear===1;
+      busy=false;
+      $('.shift-demo').classList.remove('shifting');
+    };
+    if(reduceMotion.matches){finish();return;}
+    busy=true;
+    $('.shift-demo').classList.add('shifting');
+    let phase=0;
+    function next(){
+      if(phase===phases.length){finish();return;}
+      status.textContent=phases[phase++];
+      setTimeout(next,530);
+    }
+    next();
+  }
+  up.onclick=()=>shift(1);
+  down.onclick=()=>shift(-1);
 
   // An original synthesized four-stroke pulse with a rising and falling firing rate.
   let audio;

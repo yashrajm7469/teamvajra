@@ -7,7 +7,7 @@
     base-uri 'none'; form-action 'none'; object-src 'none';
     script-src 'self'; script-src-attr 'none';
     style-src 'self'; style-src-attr 'none';
-    img-src 'self'; font-src 'self';
+    img-src 'self'; media-src 'self'; font-src 'self';
     connect-src 'none'; frame-src 'none'; worker-src 'none';
     require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
@@ -20,11 +20,12 @@
   <link rel="preload" href="assets/images/race.webp" as="image">
   <link rel="stylesheet" href="css/style.css?v=27-01-grid">
   <link rel="stylesheet" href="css/showcase.css?v=27-01-pit">
-  <script defer src="js/site.js?v=27-01-pit"></script>
-  <script defer src="js/kart.js?v=27-01-pit"></script>
+  <link rel="stylesheet" href="css/engineering.css?v=27-01-imt">
+  <script defer src="js/site.js?v=27-01-imt"></script>
+  <script defer src="js/kart.js?v=27-01-imt"></script>
   <script defer src="js/circuit.js?v=27-01-grid"></script>
-  <script defer src="js/workshop.js?v=27-01-pit"></script>
-  <script defer src="js/motion.js?v=27-01-pit"></script>
+  <script defer src="js/workshop.js?v=27-01-imt"></script>
+  <script defer src="js/motion.js?v=27-01-imt"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
   <script defer src="js/scene.js?v=27-01-touch"></script>
@@ -81,9 +82,10 @@
     <nav id="navigation" aria-label="Main">
       <a href="#home" aria-current="location">Home</a>
       <a href="#kart">The Kart</a>
+      <a href="#innovation">Innovation</a>
       <a href="#team">The Team</a>
       <a href="#gallery">Gallery</a>
-      <a href="#partners">Partners</a>
+      <a href="sponsors.html">Partners</a>
     </nav>
     <button class="action dark play" data-game><svg class="icon"><use href="#pad"/></svg>Play game</button>
     <button class="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -158,6 +160,7 @@
             <button class="mode" aria-pressed="true" data-view="body">Bodywork</button>
             <button class="mode" aria-pressed="false" data-view="chassis">Chassis</button>
             <button class="mode" aria-pressed="false" data-view="apart">Exploded</button>
+            <button class="mode" aria-pressed="false" data-view="wheel">Steering</button>
           </div>
           <button id="reset-view" class="square" aria-label="Reset 3D view" title="Reset view"><svg class="icon"><use href="#spin"/></svg></button>
         </div>
@@ -177,10 +180,57 @@
         <figcaption>Interactive concept model · Design study</figcaption>
       </figure>
       <div class="systems">
-        <details name="assembly" open><summary>Powertrain</summary><p>A 149.8 cc liquid-cooled single cylinder delivers 16.8 bhp at 8,500 rpm and 15 N·m at 7,500 rpm. A 13-tooth sprocket drives a 30-tooth sprocket on the rear live axle.</p></details>
+        <details name="assembly" open><summary>Powertrain</summary><p>Power travels from the R15 V2 through the six-speed gearbox and chain to a live rear axle. Both rear wheels turn together. <a href="#innovation">Explore the engine ↓</a></p></details>
         <details name="assembly"><summary>Chassis</summary><p>The AISI 4130 steel frame has a 45-inch wheelbase and a calculated mass of 28.30 kg in SOLIDWORKS. Our team modelled driver and engine loads, impacts and buckling.</p></details>
-        <details name="assembly"><summary>Steering &amp; brakes</summary><p>At the steering position studied in CAD, the inside wheel turns 40.12° and the outside wheel turns 27.46°. A hydraulic caliper acts on a 180 mm rear brake disc.</p></details>
-        <details name="assembly"><summary>iMT paddle shifters</summary><p>Our proposed intelligent manual transmission uses steering-wheel paddles, a controller and two actuators to operate the clutch and shift gears. The design still needs on-kart testing.</p></details>
+        <details name="assembly"><summary>Steering &amp; brakes</summary><p>At the steering position studied in CAD, the inside wheel turns 40.12° and the outside wheel turns 27.46°. A hydraulic caliper acts on a 180 mm rear brake disc. <button id="inspect-wheel">Inspect the steering wheel ↑</button></p></details>
+        <details name="assembly"><summary>iMT paddle shifters</summary><p>Our proposed paddle shifters let the driver request a gear change from the steering wheel. <a href="#imt">See how iMT works ↓</a></p></details>
+      </div>
+    </div>
+  </section>
+  <section id="innovation" aria-labelledby="engine-title">
+    <div class="wrap power-row">
+      <div class="power-photo">
+        <button class="detail-image" data-tech="0" aria-label="Enlarge engine view">
+          <img src="assets/tech/engine.webp" alt="Side view of the engine in CAD" width="826" height="562" loading="lazy">
+          <span class="enlarge"><svg class="icon"><use href="#expand"/></svg></span>
+        </button>
+        <div class="figure-code">01 <span></span> Engine study</div>
+      </div>
+      <div class="motor-copy">
+        <div class="kicker"><svg class="flag"><use href="#check"/></svg>Powertrain</div>
+        <h2 id="engine-title">Yamaha R15 V2</h2>
+        <p>Our kart pairs a 149.8 cc liquid-cooled, single-cylinder engine with a six-speed gearbox. A 13-tooth front sprocket drives a 30-tooth rear sprocket through the chain, turning the live rear axle.</p>
+        <dl class="engine-data">
+          <div><dt>Peak power</dt><dd>16.8 <small>bhp</small></dd><dd>at 8,500 rpm</dd></div>
+          <div><dt>Peak torque</dt><dd>15 <small>N·m</small></dd><dd>at 7,500 rpm</dd></div>
+          <div><dt>Gearbox</dt><dd>6 <small>speed</small></dd><dd>Manual</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="imt-bay" id="imt">
+      <div class="wrap imt-grid">
+        <div class="imt-copy">
+          <div class="kicker"><svg class="flag"><use href="#check"/></svg>Innovation · In development</div>
+          <h2><span>iMT</span> paddle shifter</h2>
+          <p>On a corner exit, the driver needs to steer and change gear. Our proposed intelligent manual transmission would let the driver do both with their hands on the wheel.</p>
+          <p>A pull on the right paddle (+) requests an upshift. The left paddle (−) requests a downshift. The controller reads engine speed, then coordinates two linear actuators to release the clutch, change gear and re-engage the clutch.</p>
+          <button class="action yellow" id="watch-film" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></svg>Watch innovation video <span>0:27</span></button>
+          <p class="study-note">The video illustrates the proposed mechanism. Prototype testing is still pending.</p>
+        </div>
+        <div class="diagram">
+          <button class="detail-image" data-tech="1" aria-label="Enlarge the iMT paddle shifter diagram">
+            <img src="assets/tech/imt.webp" alt="Paddles and an engine RPM sensor signal the Arduino Uno controller. Separate motor drivers operate the clutch and gear actuators." loading="lazy" width="1672" height="941">
+            <span class="enlarge"><svg class="icon"><use href="#expand"/></svg></span>
+          </button>
+          <div class="shift-demo" role="group" aria-label="Paddle shift demonstration">
+            <div class="shift-buttons">
+              <button id="shift-down" aria-label="Request a downshift">−</button>
+              <div><small>Gear</small><b id="selected-gear">2</b></div>
+              <button id="shift-up" aria-label="Request an upshift">+</button>
+            </div>
+            <div class="demo-explainer"><strong>Try the paddles</strong><span id="shift-status" role="status">Tap + to shift into third.</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -216,8 +266,8 @@
   </section>
   <section id="partners" class="section wrap">
     <div><div class="kicker"><svg class="flag"><use href="#check"/></svg>Partnerships</div><h2>Back the team</h2></div>
-    <div><p>Help 30 student engineers get to Edgeline 2027. We’re looking for parts, workshop support, transport and funding. Talk to us about featuring your brand on the kart and team apparel.</p>
-      <a class="action yellow" href="mailto:vajramotorsport@gmail.com?subject=Team%20Vajra%20partnership"><svg class="icon"><use href="#mail"/></svg>Partner with us</a>
+    <div><p>Help 30 student engineers get to Edgeline 2027. We’re looking for parts, workshop support, transport and funding. Explore sponsor benefits, including logo placements on the kart and team apparel.</p>
+      <a class="action yellow" href="sponsors.html">Sponsor benefits <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
@@ -234,6 +284,17 @@
     <p class="site-credit">Site made by <strong>Yashraj Mandre</strong></p>
   </div>
 </footer>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-bar">
+    <h2 id="film-title">iMT paddle shifter <span>Concept animation</span></h2>
+    <button class="close square" type="button" aria-label="Close video"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+  <video controls playsinline preload="none" width="1280" height="720" poster="assets/tech/imt.webp" src="assets/tech/innovation.mp4" aria-label="Team Vajra innovation explanation">
+    <track kind="captions" src="assets/tech/innovation.vtt" label="English" srclang="en">
+    <a href="assets/tech/innovation.mp4">Open the innovation video</a>
+  </video>
+  <div class="movie-caption">Proposed shift sequence · Physical testing pending <a href="assets/tech/innovation.mp4" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>
+</dialog>
 <dialog id="members" aria-labelledby="list-title">
   <button class="close square" aria-label="Close roster"><svg class="icon"><use href="#close"/></svg></button>
   <div class="kicker"><svg class="flag"><use href="#check"/></svg>2026–27</div>

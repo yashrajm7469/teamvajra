@@ -16,7 +16,7 @@
     wheelsL:[0,0,-.54], wheelsR:[0,0,.54], podL:[0,.24,-.67], podR:[0,.32,.67]
   };
   const mounts=[
-    ['engine',.41,.25,.29],['seat',.1,.17,0],['steering',-.24,.42,0],
+    ['engine',.41,.25,.29],['seat',.1,.17,0],['steering',-.237,.43,0],
     ['nose',-.85,.12,0],['fairing',-.62,.29,0]
   ];
   for(const s of [-1,1]){
@@ -32,16 +32,17 @@
     faces=window.Vajra.model.map(f=>{
       const points=f.points.map(xyz=>{
         if(!lookup.has(xyz)){
-          const p={xyz,offset:offsets[f.part],uv:[0,0,0]};
+          const p={xyz,offset:offsets[f.part],uv:[0,0,0],steering:f.part==='steering'};
           lookup.set(xyz,p);vertices.push(p);
         }
         return lookup.get(xyz).uv;
       });
-      return {points,normal:f.normal,color:f.color,body:f.bodywork};
+      return {points,normal:f.normal,color:f.color,body:f.bodywork,steering:f.part==='steering'};
     });
   }
-  const home={yaw:.77,pitch:.37,amount:0,skin:1};
+  const home={yaw:.96,pitch:.32,amount:0,skin:1};
   const pose={...home};
+  const wheelPitch=Math.asin(window.Vajra.steeringAxis[1]);
   let mode='body',scrubbing=false,releaseSlider;
   let motionScale=1,slowFrames=0;
   let image, depth, pixels;
@@ -78,6 +79,7 @@
     }
     depth.fill(0);pixels.fill(0);
     const {yaw,pitch,amount,skin}=pose;
+    const closeUp=mode==='wheel';
     const ca=cos(yaw),sa=sin(yaw),ct=cos(pitch),st=sin(pitch);
     let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
     function project(x,y,z,p){
@@ -87,17 +89,20 @@
       return p;
     }
     for(const p of vertices){
+      if(closeUp&&!p.steering)continue;
       const a=p.xyz,b=p.offset,u=p.uv;
       project(a[0]+b[0]*amount,a[1]+b[1]*amount,a[2]+b[2]*amount,u);
       x0=Math.min(u[0],x0);x1=Math.max(u[0],x1);y0=Math.min(u[1],y0);y1=Math.max(u[1],y1);
     }
-    const scale=Math.min(w*.88/(x1-x0),h*.84/(y1-y0),w*2.1);
+    const scale=Math.min(w*.88/(x1-x0),h*.84/(y1-y0),w*(closeUp?10:2.1));
     const dx=w/2-scale*(x0+x1)/2,dy=h*.47-scale*(y0+y1)/2;
     for(const p of vertices){
+      if(closeUp&&!p.steering)continue;
       const u=p.uv;u[0]=dx+scale*u[0];u[1]=dy+scale*u[1];
     }
     const cutoff=Math.round(w*skin)-1;
     for(const f of faces){
+      if(closeUp&&!f.steering)continue;
       if(f.body&&skin===0)continue;
       const a=f.normal,b=ca*a[2]-sa*a[0];
       const nx=ca*a[0]+sa*a[2],ny=ct*a[1]-st*b,nz=st*a[1]+ct*b;
@@ -113,6 +118,7 @@
       for(let i=2;i<points.length;i++)triangle(points[0],points[i-1],points[i],rgb,bound);
     }
     ctx.putImageData(image,0,0);
+    if(closeUp)return;
     ctx.save();
     if(skin>0&&skin<1){
       const band=ctx.createLinearGradient(cutoff-15,0,cutoff+15,0);
@@ -205,13 +211,21 @@
     setSpin(false);
   }
   function select(next,reset=false){
+    const exitingWheel=mode==='wheel'&&next!=='wheel';
     mode=next;
+    canvas.setAttribute('aria-label',(mode==='wheel'?'3D steering wheel with iMT paddles.':'3D go-kart concept.')+' Drag or use arrow keys to rotate.');
     setSpin(false);
     modes.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===mode)));
     const apart=mode==='apart';
     $('.spread').hidden=!apart;$('.view-hint').hidden=apart;
     if(apart)spread.value='100';
     const to={skin:mode==='chassis'?0:1,amount:apart?1:0};
+    if(mode==='wheel'){
+      Object.assign(pose,{yaw:-PI/2-.84,pitch:wheelPitch-.22,amount:0,skin:1});
+      move({yaw:-PI/2,pitch:wheelPitch},620);
+      return;
+    }
+    if(exitingWheel)Object.assign(pose,home);
     if(reset||apart){
       const target=reset?home.yaw:.61;
       to.yaw=pose.yaw+Math.atan2(sin(target-pose.yaw),cos(target-pose.yaw));
@@ -220,6 +234,12 @@
     move(to,apart||pose.amount>0?780:520);
   }
   for(const btn of modes)btn.onclick=()=>select(btn.dataset.view);
+  const inspect=$('#inspect-wheel');
+  if(inspect)inspect.onclick=()=>{
+    select('wheel');
+    canvas.scrollIntoView({block:"center",behavior:motion.matches?"instant":"smooth"});
+    canvas.focus({preventScroll:true});
+  };
   $('#reset-view').onclick=()=>select('body',true);
   spread.oninput=()=>{
     settle();pose.amount=Number(spread.value)/100;scrubbing=true;refresh();
@@ -248,7 +268,7 @@
     if(!allowed()){cancelAnimationFrame(frame);frame=0;return;}
     if(!seen){
       seen=true;
-      if(!motion.matches){pose.yaw=-.23;pose.pitch=.61;move(home,1150);}
+      if(!motion.matches&&mode==='body'&&!animation){pose.yaw=-.23;pose.pitch=.61;move(home,1150);}
     }
     refresh();
   }

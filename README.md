@@ -1,6 +1,6 @@
 # Team Vajra · PREC Loni
 
-This is a static website for the student go-kart team of Pravara Rural Engineering College, Loni. It includes a 3D kart concept, the team roster and photos, the engineering gallery and Vajra Sprint.
+This is a static website for the student go-kart team of Pravara Rural Engineering College, Loni. It includes a 3D kart concept, the team roster and photos, the engineering gallery, an interactive iMT study, sponsor benefits and Vajra Sprint.
 
 ## Open the site
 
@@ -8,27 +8,33 @@ Extract the ZIP and open `index.html` in a current browser. The site uses local 
 
 The homepage opens with a short Team Vajra starting-light animation. Tap anywhere or press Escape to skip it. Direct section links, the standalone game and browsers set to reduce motion go straight to the content.
 
+## Explore the engineering and sponsorship pages
+
+Choose **Innovation** for the Yamaha R15 V2 specifications and engine image. The **iMT paddle shifter** section includes the proposed control diagram, a six-gear demonstration and a short narrated video with optional English captions. The demo illustrates the sequence while the physical system is under development. Serve the site over HTTP or HTTPS for caption support. Some browsers restrict local caption files.
+
+Select **Partners** to open `sponsors.html`. Each package opens a draft in the visitor’s email app. The page also welcomes contributions of parts and services. It does not collect payments.
+
 ## Play Vajra Sprint
 
 Open `play.html` or press **Play game**. Select **Start race** for two laps or **Hairpin challenge** to practise the first bend. The finish screen shows your position in the race, total time and fastest lap. The game saves personal bests, graphics and sound preferences in the visitor's browser. No sign-in or database is needed.
 
 ## Security and privacy
 
-Both public pages use a Content Security Policy. Keep the policy immediately after the character encoding on each page, before any resources load. Keep scripts, stylesheets, fonts and images on the same origin. Use external JavaScript files and event listeners. For dynamic content, create elements and assign plain text with `textContent`.
+All three public pages use a Content Security Policy. Keep the policy immediately after the character encoding on each page, before any resources load. Keep scripts, stylesheets, fonts, images, video and captions on the same origin. Use external JavaScript files and event listeners. For dynamic content, create elements and assign plain text with `textContent`.
 
 The site does not send scores or preferences to a server. The policy disables script-initiated network connections, form submissions, embedded frames and plugins. A no-referrer policy keeps the page URL out of outgoing referrer headers. Email and social links still open when a visitor chooses them.
 
-Keep sensitive data and credentials out of this public repository. Browser storage is editable, so personal bests are for casual play. After an update, test the photo viewer, kart and both game pages and check the browser console for policy errors.
+Keep sensitive data and credentials out of this public repository. Browser storage is editable, so personal bests are for casual play. After an update, test the photo viewer, kart, iMT demo, video, sponsor links and both game entry points and check the browser console for policy errors.
 
 ## Publish with GitHub Pages
 
-**Updating the previous version?** Replace all website files together, including the full `js` folder. Include `play.html` if you want a direct link to the game. Keep any custom domain file or unrelated project files.
+**Updating the previous version?** Replace all website files together, including `sponsors.html` and the full `js`, `css` and `assets` folders. Include `play.html` if you want a direct link to the game. Keep any custom domain file or unrelated project files.
 
 **First upload**
 
 1. Sign in to GitHub and create a repository, for example `team-vajra`. Use a public repository if you have GitHub Free. Confirm that all names, photographs and artwork are cleared for public use.
 2. Open the repository and choose **Add file → Upload files**. In a new, empty repository you can use the **uploading an existing file** link instead.
-3. Drag in the extracted `index.html`, `play.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
+3. Drag in the extracted `index.html`, `play.html`, `sponsors.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
 4. Under **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose **main** and **/(root)**, then select **Save**.
 5. When GitHub finishes deploying, open **Settings → Pages → Visit site**. A project repository named `team-vajra` normally appears at `https://YOUR-USERNAME.github.io/team-vajra/`.
 
@@ -42,14 +48,17 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | --- | --- |
 | `index.html` | Navigation, college name, design figures, sponsorship text, team email, site credit and social links |
 | `play.html` | Direct entry for the game. It shares the same JavaScript, CSS and fonts as the website. |
+| `sponsors.html` | Funding breakdown, branding, packages, in-kind support and team contact details |
+| `css/engineering.css`, `css/sponsors.css` | Engineering section, shift demonstration, video player and partner page layouts |
+| `assets/tech/` | Engine study, iMT diagram, video, WebVTT captions and sponsor artwork |
 | `css/style.css` | Colours, responsive layouts and motion. The main colour is `--gold`. |
 | `css/showcase.css` | Homepage transitions, the kart viewer and the miniature circuit |
 | `assets/team/` | Original team photographs. Keep existing filenames when replacing WebP images. |
 | `assets/images/` | Team crest, concept artwork and the six CAD images from the design report |
 | `js/intro.js` | Homepage intro, skip controls and reduced motion support |
-| `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation and synthesized engine sound |
+| `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation, iMT demo, video and synthesized engine sound |
 | `js/kart.js` | Kart geometry and part groups shared with the game |
-| `js/workshop.js` | 3D turntable, chassis scan and exploded view |
+| `js/workshop.js` | 3D turntable, chassis scan, exploded view and steering close-up |
 | `js/motion.js` | Chequered flag, section entrances and the Loni Circuit preview drawn from the game's track data |
 | `js/circuit.js` | Track layout, lap length, grip, steering, rivals and collisions |
 | `js/models.js` | Racing bodywork, engine, driver, helmet and trees |
@@ -58,11 +67,11 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `js/sound.js` | Engine pitch, tyre noise, wind, thunder, boost and race signals |
 | `js/game.js` | Game menus, keyboard and touch controls, timing and best times |
 
-The first two roster entries are the captain and manager. If membership changes, update the count in the homepage statistics and partnership copy too. The site uses the team email and the Instagram and YouTube handles from the team's materials. The partnership button opens the visitor's email application.
+The first two roster entries are the captain and manager. If membership changes, update the count in the homepage statistics and partnership copy too. The site uses the team email and the Instagram and YouTube handles from the team's materials. Update the sponsorship goal, budget and packages together when they change.
 
 ## Controls
 
-- **3D kart** — Drag to rotate or focus the model and use the arrow keys. The play button starts and pauses rotation. **Chassis** reveals the frame. Choose **Exploded** and move the **Separation** slider to take the concept apart and put it back together. Reset restores the original bodywork and angle. **Rev engine** plays a short synthesized sound and lights up the rev bar.
+- **3D kart** — Drag to rotate or focus the model and use the arrow keys. The play button starts and pauses rotation. **Chassis** reveals the frame. **Steering** isolates the wheel, its centre marker and its two paddles for a closer look. Choose **Exploded** and move the **Separation** slider to take the concept apart and put it back together. Reset restores the original bodywork and angle. **Rev engine** plays a short synthesized sound and lights up the rev bar.
 - **Circuit preview** — The miniature shows the actual game course. A gold marker traces a lap when the section enters view. The animation is illustrative and does not represent a race time. The intro, automatic model entrance, gallery effects and lap animation respect the device’s reduced motion setting.
 - **Photos** — The team section shows the Mechanical Engineering HOD and faculty advisor above the captain, manager, full team and six department photos. Select the group photo button to see Manufacturing and Steering together. The gallery contains six separate CAD views. Open a photo and swipe or use the left and right arrow keys. Press Escape to close.
 

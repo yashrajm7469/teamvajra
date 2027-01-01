@@ -100,13 +100,69 @@
   slab(.58,.194,-.276,.078,.086,.052,gold);
   rod([.566,.14,.215],[.566,.14,.226],.079,steel,26);
   for (const y of [.064,.216]) rod([.41,y,.22],[.57,y,.22],.008,black);
-  // Steering column, spokes and wheel.
-  const wheel = a=>[-.24+sin(a)*.076,.418+sin(a)*.115,cos(a)*.14];
-  rod([-.52,.076,0],[-.24,.418,0],.014,steel);
+  // The shaft points from the steering box to the driver. Construct the
+  // entire wheel in a plane normal to it, with +u to the driver's right.
+  const pivot=[-.584,.119,0],hub=[-.237,.43,0];
+  const shaft=unit(minus(hub,pivot));
+  const wheel=(u,v,h=0)=>[hub[0]-v*shaft[1]+h*shaft[0],hub[1]+v*shaft[0]+h*shaft[1],-u];
+  rod(pivot,wheel(0,0,-.018),.013,steel,12);
+  rod(pivot,[-.42,.12,0],.012,trim);
+  for(const s of [-1,1])rod([-.43,.1,s*.132],wheel(0,0,-.23),.009,trim,8);
+  rod(wheel(0,0,-.255),wheel(0,0,-.208),.023,ink,12);
   part='steering';
-  for(let i=0;i<28;i++) rod(wheel(i*TAU/28),wheel((i+1)*TAU/28),.015,i===7?gold:black,8);
-  for (const angle of [0,Math.PI,1.5*Math.PI]) rod([-.24,.418,0],wheel(angle),.013,trim);
-  rod([-.25,.402,0],[-.224,.44,0],.028,gold);
+  // Continuous padded rim, flattened at the bottom, with thicker grips
+  // at nine and three o'clock. Adjacent triangles share the same seam.
+  const rings=48,sides=10;
+  const rim=Array.from({length:rings},(_,i)=>{
+    const a=TAU*i/rings,u=sin(a),v=cos(a);
+    const centre=.137*v;
+    const r=.0165+.004*Math.pow(Math.abs(u),8);
+    return Array.from({length:sides},(_,j)=>{
+      const b=j*TAU/sides;
+      return wheel((.137+r*cos(b))*u,Math.max(-.121,centre)+v*r*cos(b),.93*r*sin(b));
+    });
+  });
+  for(let i=0;i<rings;i++){
+    const a=rim[i],b=rim[(i+1)%rings];
+    const grip=Math.abs(sin(TAU*(i+.5)/rings))>.84;
+    for(let j=0;j<sides;j++){
+      const k=(j+1)%sides;
+      face([a[j],b[j],b[k],a[k]],i===0||i===rings-1?gold:grip?0x23252b:0x141518);
+    }
+  }
+  function plate(points,back,front,colour){
+    loft([back,front].map(h=>points.map(([u,v])=>wheel(u,v,h))),colour);
+  }
+  function hubDisc(r,back,front,colour,n=24){
+    rod(wheel(0,0,back),wheel(0,0,front),r,colour,n);
+  }
+  hubDisc(.032,-.055,-.011,steel,12);
+  hubDisc(.041,-.034,-.025,gold);
+  hubDisc(.051,-.021,.012,ink);
+  hubDisc(.043,.012,.014,trim);
+  hubDisc(.032,.014,.017,gold);
+  hubDisc(.028,.017,.019,black);
+  // Three tapered spokes, with recessed centre details.
+  for(const a of [0,Math.PI,-Math.PI/2]){
+    const along=pts=>pts.map(([u,v])=>[cos(a)*u-sin(a)*v,sin(a)*u+cos(a)*v]);
+    plate(along([[.03,-.026],[.115,-.016],[.134,-.024],[.134,.024],[.115,.016],[.03,.026]]),-.009,.009,trim);
+    plate(along([[.061,-.006],[.098,-.004],[.098,.004],[.061,.006]]),.009,.0105,black);
+  }
+  for(let i=0;i<6;i++){
+    const a=i*TAU/6,u=.038*sin(a),v=.038*cos(a);
+    rod(wheel(u,v,.014),wheel(u,v,.017),.0038,bright,6);
+  }
+  // Make the lightning badge in two convex pieces for fan triangulation.
+  plate([[-.007,.015],[.012,.015],[.001,.002],[-.015,.002]],.019,.020,gold);
+  plate([[-.004,.002],[.014,.002],[-.012,-.016]],.019,.020,gold);
+  // The two proposed iMT paddles are fixed behind the spokes.
+  for(const s of [-1,1]){
+    plate([[.028*s,-.009],[.091*s,-.009],[.091*s,.009],[.028*s,.009]],-.036,-.026,steel);
+    plate([[s*.072,-.046],[s*.091,-.043],[s*.099,.002],[s*.082,.075],[s*.061,.078],[s*.059,.065]],-.038,-.028,black);
+    const bar=(w,h)=>plate([[.077*s-w,.051-h],[.077*s+w,.051-h],[.077*s+w,.051+h],[.077*s-w,.051+h]],-.028,-.026,bright);
+    bar(.009,.002);
+    if(s===1)bar(.002,.009);
+  }
   // Detachable front fairing and side pods.
   bodywork=true;
   part='nose';
@@ -132,5 +188,5 @@
   face([[-.51,.389,-.072],[-.442,.432,-.052],[-.442,.432,.052],[-.51,.389,.072]],gold);
 
   // Share the same geometry with the racing game.
-  window.Vajra = { model:faces };
+  window.Vajra = { model:faces, steeringAxis:shaft };
 })();
