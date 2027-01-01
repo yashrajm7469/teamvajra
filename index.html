@@ -91,12 +91,13 @@
   <link rel="icon" href="assets/images/crest.webp">
   <link rel="preload" href="js/intro.js?v=388326eec1f2" as="script" integrity="sha384-OIMm7sHyu3KwZKArd2ING4cKy3wPqVtqjWccGldO0sibnFto89ATGb/nL0wVzW9O">
   <link rel="preload" href="assets/images/race.webp" as="image">
-  <link rel="stylesheet" href="css/style.css?v=f4c99fc8438c" integrity="sha384-9MmfyEOMtMA1gWF+NUtbjS1K6MITP2mmgFOW7Mz6vMK/qPj0u0CXX5zIjLAFLfb+">
+  <link rel="stylesheet" href="css/style.css?v=6d81de043330" integrity="sha384-bYHeBDMwafEpjAZ8wIw/ZZmesIO22sx/Jmh2eyrXOAkbUTSl98BcZrg92imwP4hq">
   <link rel="stylesheet" href="css/contact.css?v=075c41aecf5d" integrity="sha384-B1xBrs9dIoEYAZYoCSKuk4lrJNOJm/Ip7VvFCqEY1rh/FdmfvP7ZvcSOrrAV8bbk">
   <link rel="stylesheet" href="css/showcase.css?v=0891ae3ce1a9" integrity="sha384-CJGuPOGpwUuSUVOkrioHJXM8HMN1EvPy8tX1kiDYzqSxiUQrzrs4w4CLhNy5J2YU">
-  <link rel="stylesheet" href="css/engineering.css?v=13d674181c94" integrity="sha384-E9Z0GByUizQWet1Tjpo/du2R5mqHXLzu7KtcGAAJ3rwOFEJ9yDhf3Dv0TW1iGoo4">
+  <link rel="stylesheet" href="css/engineering.css?v=18e1ed3ee842" integrity="sha384-GOHtPuhCvsER2shG8NdtxjTgjNq0/eqguEQQeBvFyfNdT44PqWw26duWKQmBCOc2">
   <link rel="stylesheet" href="css/reels.css?v=679394b0b97f" integrity="sha384-Z5OUsLl/cftVjpjRgXYG4DELWbb7vieEwtXC7UEREcTvJCYDK9Df2tnP6zFoD2lW">
-  <script defer src="js/site.js?v=98f5a3aa0f36" integrity="sha384-mPWjqg822XTN+CVrXl8pQQrCNmHkoPZYFc8xhGIKOu5fjHdTtVVkZYw4aHb1zB4E"></script>
+  <script defer src="js/player.js?v=725c27f9c984" integrity="sha384-clwn+cmEG/mmyS0Fb9vO3+livxWjjTqvd08gxVePBXDUNg+Eif3CJATxITvvY4ue"></script>
+  <script defer src="js/site.js?v=d762f7f0b123" integrity="sha384-12L38LEjp3eZz3e3wpv+s1zRyal9FuvzBnr6INx4n0IkJUDoMorVbbf9fHwjdmG6"></script>
   <script defer src="js/kart.js?v=2369e90ca750" integrity="sha384-I2npDKdQIg3djuz7ijXAIgLa2I42aDKrQ7FngtfZdcH3C5NNov38dmXJYswRXltq"></script>
   <script defer src="js/circuit.js?v=1224f601f73e" integrity="sha384-EiT2Afc+0Tc2LZ9/VTB8VVq/AO3ChZYL1g0MRAOUmlN3dmbo16bH8Jw1462hwfpn"></script>
   <script defer src="js/workshop.js?v=aabc9d94da53" integrity="sha384-qrydlNpTLUEPJrRUcHz/eX8x3j2nVn9EN+bcfVGM8LO9T0RQkDrv2zrO3SgF8wLz"></script>
@@ -157,7 +158,7 @@
 <a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="wrap topbar">
-    <a href="#home" class="brand" aria-label="Team Vajra home"><img src="assets/images/crest.webp" width="70" height="70" alt=""><span>TEAM VAJRA</span></a>
+    <a href="#home" class="brand" aria-label="Team Vajra home"><img draggable="false" src="assets/images/crest.webp" width="70" height="70" alt=""><span>TEAM VAJRA</span></a>
     <nav id="navigation" aria-label="Main">
       <a href="#home" aria-current="location">Home</a>
       <a href="#kart">The Kart</a>
@@ -185,7 +186,7 @@
             </svg>
           </h1>
           <p class="college">
-            <img src="assets/images/pravara.webp" alt="Pravara logo" width="447" height="447">
+            <img draggable="false" src="assets/images/pravara.webp" alt="Pravara logo" width="447" height="447">
             <span>Student go-kart racing team of
               <strong>Pravara Rural Engineering College, Loni</strong>
               <span class="department">Department of Mechanical Engineering</span>
@@ -214,7 +215,7 @@
             <g id="streaks"></g>
           </svg>
 
-          <div class="racer"><div class="floor"></div><img src="assets/images/race.webp" fetchpriority="high" width="1536" height="1024" alt="Concept artwork of a helmeted racer in a black and yellow Team Vajra kart"></div>
+          <div class="racer"><div class="floor"></div><img draggable="false" src="assets/images/race.webp" fetchpriority="high" width="1536" height="1024" alt="Concept artwork of a helmeted racer in a black and yellow Team Vajra kart"></div>
         </div>
       </div>
     </div>
@@ -271,7 +272,7 @@
     <div class="wrap power-row">
       <div class="power-photo">
         <button class="detail-image" data-tech="0" aria-label="Enlarge engine view">
-          <img src="assets/tech/engine.webp" alt="Side view of the engine in CAD" width="826" height="562" loading="lazy">
+          <img draggable="false" src="assets/tech/engine.webp" alt="Side view of the engine in CAD" width="826" height="562" loading="lazy">
           <span class="enlarge"><svg class="icon"><use href="#expand"/></svg></span>
         </button>
         <div class="figure-code">01 <span></span> Engine study</div>
@@ -299,7 +300,7 @@
         </div>
         <div class="diagram">
           <button class="detail-image" data-tech="1" aria-label="Enlarge the iMT paddle shifter diagram">
-            <img src="assets/tech/imt.webp" alt="Paddles and an engine RPM sensor signal the Arduino Uno controller. Separate motor drivers operate the clutch and gear actuators." loading="lazy" width="1672" height="941">
+            <img draggable="false" src="assets/tech/imt.webp" alt="Paddles and an engine RPM sensor signal the Arduino Uno controller. Separate motor drivers operate the clutch and gear actuators." loading="lazy" width="1672" height="941">
             <span class="enlarge"><svg class="icon"><use href="#expand"/></svg></span>
           </button>
           <div class="shift-demo" role="group" aria-label="Paddle shift demonstration">
@@ -385,11 +386,43 @@
     <h2 id="film-title">iMT paddle shifter <span>Concept animation</span></h2>
     <button class="close square" type="button" aria-label="Close video"><svg class="icon"><use href="#close"/></svg></button>
   </div>
-  <video controls playsinline preload="none" width="1280" height="720" poster="assets/tech/imt.webp" src="assets/tech/innovation.mp4" aria-label="Team Vajra innovation explanation">
-    <track kind="captions" src="assets/tech/innovation.vtt" label="English" srclang="en">
-    <a href="assets/tech/innovation.mp4">Open the innovation video</a>
-  </video>
-  <div class="movie-caption">Proposed shift sequence · Physical testing pending <a href="assets/tech/innovation.mp4" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>
+  <div class="film-player" role="group" aria-label="Video player">
+    <div class="film-stage">
+      <video id="innovation-video" playsinline controlslist="nodownload" draggable="false" preload="none" width="1280" height="720" poster="assets/tech/imt.webp" src="assets/tech/innovation.mp4" aria-label="Team Vajra innovation explanation">
+        <track kind="captions" src="assets/tech/innovation.vtt" label="English" srclang="en">
+      </video>
+      <button type="button" class="film-surface" tabindex="-1" aria-label="Play or pause video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+      </button>
+      <p class="film-message" role="status" hidden></p>
+    </div>
+    <div class="film-controls">
+      <button type="button" class="film-toggle" aria-label="Play video">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="when-paused" d="M6 4l14 8-14 8z" stroke="none" fill="currentColor"/>
+          <path class="when-playing" d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="butt"/>
+        </svg>
+      </button>
+      <span class="film-time">0:00 / 0:27</span>
+      <input aria-label="Seek video" type="range" class="film-seek" min="0" max="27" step="0.1" value="0" disabled>
+      <button type="button" class="film-mute" aria-label="Mute video">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-5v16l-5-5H3z"/>
+          <path class="sound-on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+          <path class="sound-off" d="M16 9l6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <input type="range" class="film-volume" aria-label="Volume" min="0" max="1" step="0.05" value="1">
+      <button type="button" class="film-cc" aria-label="English captions" aria-pressed="false"><span>CC</span></button>
+      <button type="button" class="film-expand" aria-label="Full screen">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="enter-full" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+          <path class="exit-full" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="movie-caption">Proposed shift sequence · Physical testing pending</div>
 </dialog>
 <dialog id="members" aria-labelledby="list-title">
   <button class="close square" aria-label="Close roster"><svg class="icon"><use href="#close"/></svg></button>
@@ -399,7 +432,7 @@
 </dialog>
 <dialog id="lightbox" aria-labelledby="photo-title">
   <button class="close square" aria-label="Close photo"><svg class="icon"><use href="#close"/></svg></button>
-  <img alt="" id="large-photo">
+  <div class="photo-frame"><img draggable="false" alt="" id="large-photo"></div>
   <div class="photo-bar">
     <button class="square" aria-label="Previous photo" id="prev">‹</button>
     <div aria-live="polite"><h3 id="photo-title"></h3><p id="photo-desc"></p></div>

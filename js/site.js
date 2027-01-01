@@ -4,6 +4,16 @@
   const all = selector => Array.from(document.querySelectorAll(selector));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Include dynamically created thumbnails and the full-size viewer. Keep the
+  // browser menu and selection available on ordinary links and page text.
+  function stopMediaMenu(event) {
+    if (event.target.closest?.('img, video, canvas, .photo, .detail-image, .photo-frame, .film-stage')) {
+      event.preventDefault();
+    }
+  }
+  document.addEventListener('contextmenu', stopMediaMenu, true);
+  document.addEventListener('dragstart', stopMediaMenu, true);
+
   // Navigation follows the section underneath the fixed header.
   const menu = $('.menu');
   const nav = $('#navigation');
@@ -150,6 +160,7 @@
       button.className = 'photo'+(items === cad ? ' cad' : '');
       button.setAttribute('aria-label','View '+title+(items === faculty ? ', '+detail : ''));
       const img = new Image();
+      img.draggable = false;
       img.loading = 'lazy';
       img.alt = title;
       img.src = photoURL(key);
@@ -218,13 +229,6 @@
       box.showModal();
     };
   }
-  const film=$('#film'),video=film.querySelector('video');
-  $('#watch-film').onclick=()=>{
-    film.showModal();
-    video.play().catch(()=>{}); // Native controls remain available if a browser blocks autoplay.
-  };
-  film.addEventListener('close',()=>video.pause());
-
   // A conceptual shift sequence only. No measured shift times or telemetry.
   const up=$('#shift-up'),down=$('#shift-down'),status=$('#shift-status');
   let gear=2,busy=false;

@@ -28,6 +28,12 @@ The site does not send scores or preferences to a server. The policy disables sc
 
 Keep sensitive data and credentials out of this public repository. Browser storage is editable, so personal bests are for casual play. After an update, test the photo viewer, kart, iMT demo, video, sponsor links and both game entry points and check the browser console for policy errors.
 
+### Media controls
+
+The iMT player keeps the video in the page and has no download button or link to the MP4. Use the controls for playback, seeking, sound, English captions and full screen. On a phone, the volume buttons adjust the sound. Press K to play or pause, M for sound, C for captions and F for full screen. Arrow keys skip five seconds when the focus is outside a slider.
+
+The gallery retains tap, swipe and keyboard navigation. Media-specific CSS and event handlers discourage long-press saving, right-click saving and dragging while keeping ordinary text and links usable. The files still have public addresses. Only publish media intended for public viewing.
+
 ### Integrity checks
 
 The browser checks each linked stylesheet and executable script against its SHA-384 integrity value. Only the homepage and game allow JavaScript. The other pages use HTML links and CSS animations. Their JSON-LD blocks contain structured data only. Protect repository access too. An editor who can change the HTML can also change the integrity values.
@@ -79,7 +85,8 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `assets/team/` | Original team photographs. Keep existing filenames when replacing WebP images. |
 | `assets/images/` | Team crest, concept artwork and the six CAD images from the design report |
 | `js/intro.js` | Homepage intro, skip controls and reduced motion support |
-| `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation, iMT demo, video and synthesized engine sound |
+| `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation, iMT demo and synthesized engine sound |
+| `js/player.js` | Inline video player, captions, playback shortcuts and full screen |
 | `js/kart.js` | Kart geometry and part groups shared with the game |
 | `js/workshop.js` | 3D turntable, chassis scan, exploded view and steering close-up |
 | `js/motion.js` | Chequered flag, section entrances and the Loni Circuit preview drawn from the game's track data |
