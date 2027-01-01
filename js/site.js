@@ -111,6 +111,18 @@
   const photoURL = key => key.startsWith('image') ? 'assets/images/'+key+'.png' : 'assets/team/'+key+'.webp';
   let slides, index;
   const box = $('#lightbox');
+  function expandIcon() {
+    const badge = document.createElement('span');
+    badge.className = 'enlarge';
+    const svg = document.createElementNS(ns,'svg');
+    svg.setAttribute('class','icon');
+    svg.setAttribute('aria-hidden','true');
+    const use = document.createElementNS(ns,'use');
+    use.setAttribute('href','#expand');
+    svg.append(use);
+    badge.append(svg);
+    return badge;
+  }
   function showPhoto(i) {
     index = (i+slides.length)%slides.length;
     const [key,title,detail] = slides[index];
@@ -139,8 +151,7 @@
       const heading = document.createElement('b');
       heading.textContent = title;
       caption.append(heading);
-      button.innerHTML = '<span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>';
-      button.append(img,caption);
+      button.append(expandIcon(),img,caption);
       button.addEventListener('click', () => {
         slides = items === cad ? cad : teamAlbum;
         showPhoto(slides.indexOf(items[i]));

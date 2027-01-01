@@ -20,21 +20,33 @@
   const driving={};
   let state='closed',scene,race,storm=false,practice=false;
   let frame=0,accum=0,last=0,countdown=0,previousCount=0;
-  const bestTimes={};
+  const bestTimes=Object.create(null);
   let lastCue=0;
   const recordKey=()=>practice?'vajra-hairpin-standing-'+(storm?'storm':'sunset'):storm?'vajra-loni-storm-v2':'vajra-loni-sunset-v2';
   const format=seconds=>{
     const t=Math.round(seconds*100);
     return Math.floor(t/6000)+':'+(t%6000/100).toFixed(2).padStart(5,'0');
   };
+  // Saved times are device-local display data. Ignore malformed or overflowing values.
+  function validTime(seconds){
+    const hundredths=Math.round(seconds*100);
+    return Number.isSafeInteger(hundredths)&&hundredths>0;
+  }
   function best(){
     const key=recordKey();
     if(!bestTimes[key]){
-      try{bestTimes[key]=Number(localStorage.getItem(key))||0;}catch{}
+      try{
+        const raw=localStorage.getItem(key);
+        if(raw&&raw.length<=32&&/^\d+(?:\.\d+)?$/.test(raw)){
+          const time=Number(raw);
+          if(validTime(time))bestTimes[key]=time;
+        }
+      }catch{}
     }
     return bestTimes[key]||0;
   }
   function saveTime(time){
+    if(!validTime(time))return;
     bestTimes[recordKey()]=time;
     try{localStorage.setItem(recordKey(),String(time));}catch{}
   }

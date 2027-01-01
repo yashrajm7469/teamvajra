@@ -8,7 +8,15 @@ Extract the ZIP and open `index.html` in a current browser. The site uses local 
 
 ## Play Vajra Sprint
 
-Open `play.html` or press **Play game**. Select **Start race** for two laps or **Hairpin challenge** to practise the first bend. The finish screen shows your position in the race, total time and fastest lap. Only personal bests are saved in your browser. No sign-in or database is needed.
+Open `play.html` or press **Play game**. Select **Start race** for two laps or **Hairpin challenge** to practise the first bend. The finish screen shows your position in the race, total time and fastest lap. The game saves personal bests, graphics and sound preferences in the visitor's browser. No sign-in or database is needed.
+
+## Security and privacy
+
+Both public pages use a Content Security Policy. Keep the policy immediately after the character encoding on each page, before any resources load. Keep scripts, stylesheets, fonts and images on the same origin. Use external JavaScript files and event listeners. For dynamic content, create elements and assign plain text with `textContent`.
+
+The site does not send scores or preferences to a server. The policy disables script-initiated network connections, form submissions, embedded frames and plugins. A no-referrer policy keeps the page URL out of outgoing referrer headers. Email and social links still open when a visitor chooses them.
+
+Keep sensitive data and credentials out of this public repository. Browser storage is editable, so personal bests are for casual play. After an update, test the photo viewer, kart and both game pages and check the browser console for policy errors.
 
 ## Publish with GitHub Pages
 

@@ -2,6 +2,15 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    base-uri 'none'; form-action 'none'; object-src 'none';
+    script-src 'self'; script-src-attr 'none';
+    style-src 'self'; style-src-attr 'none';
+    img-src 'self'; font-src 'self';
+    connect-src 'none'; frame-src 'none'; worker-src 'none';
+    require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffcb00">
   <title>Team Vajra — Go-Kart Racing | PREC Loni</title>
@@ -9,14 +18,14 @@
   <link rel="icon" href="assets/images/crest.webp">
   <link rel="preload" href="assets/images/race.webp" as="image">
   <link rel="stylesheet" href="css/style.css?v=27-01-college">
-  <script defer src="js/site.js?v=27-01-faculty"></script>
+  <script defer src="js/site.js?v=27-01-secure"></script>
   <script defer src="js/kart.js"></script>
   <script defer src="js/circuit.js?v=27-01-manual"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
   <script defer src="js/scene.js?v=27-01-touch"></script>
   <script defer src="js/sound.js"></script>
-  <script defer src="js/game.js?v=27-01-manual"></script>
+  <script defer src="js/game.js?v=27-01-secure"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
