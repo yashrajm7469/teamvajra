@@ -43,11 +43,14 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `index.html` | Navigation, college name, design figures, sponsorship text, team email, site credit and social links |
 | `play.html` | Direct entry for the game. It shares the same JavaScript, CSS and fonts as the website. |
 | `css/style.css` | Colours, responsive layouts and motion. The main colour is `--gold`. |
+| `css/showcase.css` | Homepage transitions, the kart viewer and the miniature circuit |
 | `assets/team/` | Original team photographs. Keep existing filenames when replacing WebP images. |
 | `assets/images/` | Team crest, concept artwork and the six CAD images from the design report |
 | `js/intro.js` | Homepage intro, skip controls and reduced motion support |
 | `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation and synthesized engine sound |
-| `js/kart.js` | Kart model, chassis and bodywork viewer, 3D geometry shared with the game |
+| `js/kart.js` | Kart geometry and part groups shared with the game |
+| `js/workshop.js` | 3D turntable, chassis scan and exploded view |
+| `js/motion.js` | Chequered flag, section entrances and the Loni Circuit preview drawn from the game's track data |
 | `js/circuit.js` | Track layout, lap length, grip, steering, rivals and collisions |
 | `js/models.js` | Racing bodywork, engine, driver, helmet and trees |
 | `js/spectators.js` | Stands, spectator models, waving hands and flags |
@@ -59,7 +62,8 @@ The first two roster entries are the captain and manager. If membership changes,
 
 ## Controls
 
-- **3D kart** — Drag to rotate, or focus the canvas and use the arrow keys. Switch between **Bodywork** and **Chassis**. The circular button restores the starting angle. **Rev engine** plays a short synthesized sound.
+- **3D kart** — Drag to rotate or focus the model and use the arrow keys. The play button starts and pauses rotation. **Chassis** reveals the frame. Choose **Exploded** and move the **Separation** slider to take the concept apart and put it back together. Reset restores the original bodywork and angle. **Rev engine** plays a short synthesized sound and lights up the rev bar.
+- **Circuit preview** — The miniature shows the actual game course. A gold marker traces a lap when the section enters view. The animation is illustrative and does not represent a race time. The intro, automatic model entrance, gallery effects and lap animation respect the device’s reduced motion setting.
 - **Photos** — The team section shows the Mechanical Engineering HOD and faculty advisor above the captain, manager, full team and six department photos. Select the group photo button to see Manufacturing and Steering together. The gallery contains six separate CAD views. Open a photo and swipe or use the left and right arrow keys. Press Escape to close.
 
 ## Vajra Sprint

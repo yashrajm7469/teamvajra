@@ -19,9 +19,12 @@
   <link rel="preload" href="js/intro.js?v=27-01-grid" as="script">
   <link rel="preload" href="assets/images/race.webp" as="image">
   <link rel="stylesheet" href="css/style.css?v=27-01-grid">
-  <script defer src="js/site.js?v=27-01-secure"></script>
-  <script defer src="js/kart.js"></script>
+  <link rel="stylesheet" href="css/showcase.css?v=27-01-pit">
+  <script defer src="js/site.js?v=27-01-pit"></script>
+  <script defer src="js/kart.js?v=27-01-pit"></script>
   <script defer src="js/circuit.js?v=27-01-grid"></script>
+  <script defer src="js/workshop.js?v=27-01-pit"></script>
+  <script defer src="js/motion.js?v=27-01-pit"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
   <script defer src="js/scene.js?v=27-01-touch"></script>
@@ -85,6 +88,7 @@
     <button class="action dark play" data-game><svg class="icon"><use href="#pad"/></svg>Play game</button>
     <button class="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
+  <div class="lap-progress" aria-hidden="true"></div>
 </header>
 <main id="main">
   <section id="home" aria-label="Team Vajra">
@@ -122,7 +126,8 @@
             <path fill="#ffcc00" d="M915 -90H1200V385L426 693l196-239L42 587z"/>
             <path fill="#ffcc00" d="M795 -34h50L160 430zM985 429l-577 268 71-47z"/>
             <path fill="currentColor" d="M1110 -40 576 321l591-219zM1100 175 719 346l444-128zM871 -25h14L378 327zM1040 433 629 602l473-139z"/>
-            <path fill="url(#squares)" d="M1151 121 624 356l25 111 521-197zM895 472l245-78v114l-407 83z"/>
+            <path fill="url(#squares)" d="M895 472l245-78v114l-407 83z"/>
+            <path id="race-flag" fill="url(#squares)" d="M1151 121 624 356l25 111 521-197z"/>
             <path fill="url(#halftone)" opacity=".48" d="M1151 249 534 541l592-132z"/>
             <g id="streaks"></g>
           </svg>
@@ -146,24 +151,37 @@
         <div class="kicker"><svg class="flag"><use href="#check"/></svg>Engineering</div>
         <h2>The kart</h2>
         <p>Our single-seater pairs a Yamaha R15 V2 engine with a tubular steel frame. Explore the design for the 2027 Edgeline competition.</p>
-        <div class="systems">
-          <details name="assembly" open><summary>Powertrain</summary><p>A 149.8 cc liquid-cooled single cylinder delivers 16.8 bhp at 8,500 rpm and 15 N·m at 7,500 rpm. A 13-tooth sprocket drives a 30-tooth sprocket on the rear live axle.</p></details>
-          <details name="assembly"><summary>Chassis</summary><p>The AISI 4130 steel frame has a 45-inch wheelbase and a calculated mass of 28.30 kg in SOLIDWORKS. Our team modelled driver and engine loads, impacts and buckling.</p></details>
-          <details name="assembly"><summary>Steering &amp; brakes</summary><p>At the steering position studied in CAD, the inside wheel turns 40.12° and the outside wheel turns 27.46°. A hydraulic caliper acts on a 180 mm rear brake disc.</p></details>
-          <details name="assembly"><summary>iMT paddle shifters</summary><p>Our proposed intelligent manual transmission uses steering-wheel paddles, a controller and two actuators to operate the clutch and shift gears. The design still needs on-kart testing.</p></details>
-        </div>
       </div>
       <figure class="viewer">
         <div class="viewbar">
           <div role="group" aria-label="3D model display">
-            <button class="mode" aria-pressed="true" data-body="true">Bodywork</button><button class="mode" aria-pressed="false" data-body="false">Chassis</button>
+            <button class="mode" aria-pressed="true" data-view="body">Bodywork</button>
+            <button class="mode" aria-pressed="false" data-view="chassis">Chassis</button>
+            <button class="mode" aria-pressed="false" data-view="apart">Exploded</button>
           </div>
           <button id="reset-view" class="square" aria-label="Reset 3D view" title="Reset view"><svg class="icon"><use href="#spin"/></svg></button>
         </div>
-        <canvas id="model" tabindex="0" role="img" aria-label="3D go-kart concept. Drag or use arrow keys to rotate.">Interactive 3D kart concept</canvas>
-        <div class="view-bottom"><span>Drag to rotate</span><button id="rev"><svg class="icon"><use href="#sound"/></svg>Rev engine</button></div>
+        <div class="turntable">
+          <canvas id="model" tabindex="0" role="img" aria-label="3D go-kart concept. Drag or use arrow keys to rotate.">Interactive 3D kart concept</canvas>
+          <div class="tach" aria-hidden="true"></div>
+        </div>
+        <div class="view-bottom">
+          <button id="orbit" class="square" aria-label="Auto rotate" title="Auto rotate" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+          </button>
+          <span class="view-hint">Drag to rotate</span>
+          <label class="spread" hidden>Separation<input type="range" min="0" max="100" value="100" id="spread"></label>
+          <button id="rev"><svg class="icon"><use href="#sound"/></svg>Rev engine</button>
+        </div>
         <figcaption>Interactive concept model · Design study</figcaption>
       </figure>
+      <div class="systems">
+        <details name="assembly" open><summary>Powertrain</summary><p>A 149.8 cc liquid-cooled single cylinder delivers 16.8 bhp at 8,500 rpm and 15 N·m at 7,500 rpm. A 13-tooth sprocket drives a 30-tooth sprocket on the rear live axle.</p></details>
+        <details name="assembly"><summary>Chassis</summary><p>The AISI 4130 steel frame has a 45-inch wheelbase and a calculated mass of 28.30 kg in SOLIDWORKS. Our team modelled driver and engine loads, impacts and buckling.</p></details>
+        <details name="assembly"><summary>Steering &amp; brakes</summary><p>At the steering position studied in CAD, the inside wheel turns 40.12° and the outside wheel turns 27.46°. A hydraulic caliper acts on a 180 mm rear brake disc.</p></details>
+        <details name="assembly"><summary>iMT paddle shifters</summary><p>Our proposed intelligent manual transmission uses steering-wheel paddles, a controller and two actuators to operate the clutch and shift gears. The design still needs on-kart testing.</p></details>
+      </div>
     </div>
   </section>
   <section id="team" class="section">
@@ -182,11 +200,18 @@
     <div class="section-head"><h2 id="gallery-title">Inside the design</h2></div>
     <div class="gallery" id="gallery-grid"></div>
   </section>
-  <section class="sprint">
+  <section class="sprint" id="sprint">
     <div class="wrap">
-      <div><div class="kicker"><svg class="flag"><use href="#check"/></svg>Loni Circuit · 2 laps</div><h2>Vajra Sprint</h2>
-        <p>Race four rivals in Sunset or Storm. Chase your best two-lap time or practise the first hairpin.</p></div>
-      <button class="action yellow" data-game><svg class="icon"><use href="#pad"/></svg>Play game</button>
+      <div class="race-promo">
+        <div class="kicker"><svg class="flag"><use href="#check"/></svg>Loni Circuit · 2 laps</div>
+        <h2>Vajra Sprint</h2>
+        <p>Race four rivals in Sunset or Storm. Chase your best two-lap time or practise the first hairpin.</p>
+        <button class="action yellow" data-game><svg class="icon"><use href="#pad"/></svg>Play game</button>
+      </div>
+      <figure class="route">
+        <canvas id="route-map" width="760" height="440" role="img" aria-label="Loni Circuit. A 750 metre lap with nine turns."></canvas>
+        <figcaption>750 m <span></span> 9 turns</figcaption>
+      </figure>
     </div>
   </section>
   <section id="partners" class="section wrap">

@@ -124,6 +124,14 @@
     return badge;
   }
   function showPhoto(i) {
+    const step=i-index;
+    const photo=$('#large-photo');
+    photo.classList.remove('photo-shift');
+    photo.onload=()=>{
+      if(!box.open||!step||reduceMotion.matches)return;
+      photo.style.setProperty('--step',step>0?'26px':'-26px');
+      photo.classList.add('photo-shift');
+    };
     index = (i+slides.length)%slides.length;
     const [key,title,detail] = slides[index];
     $('#large-photo').src = photoURL(key);
@@ -152,6 +160,14 @@
       heading.textContent = title;
       caption.append(heading);
       button.append(expandIcon(),img,caption);
+      if(items===cad){
+        button.addEventListener('pointermove',e=>{
+          if(e.pointerType!=='mouse'||reduceMotion.matches)return;
+          const b=button.getBoundingClientRect();
+          button.style.setProperty('--ay',((e.clientX-b.left)/b.width-.5)*13+'deg');
+          button.style.setProperty('--ax',(.5-(e.clientY-b.top)/b.height)*10+'deg');
+        });
+      }
       button.addEventListener('click', () => {
         slides = items === cad ? cad : teamAlbum;
         showPhoto(slides.indexOf(items[i]));
