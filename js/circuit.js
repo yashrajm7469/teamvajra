@@ -76,7 +76,7 @@
   }
   function car(id){
     return {id,paint:paint[id],d:-16+id*3.6,x:(id%2===0?1:-1)*1.18,
-      dx:0,speed:0,hit:0,finish:0,steer:0,lean:0,pitch:0,yaw:0,roll:0,
+      dx:0,speed:0,hit:0,finish:0,steer:0,returnTime:0,lean:0,pitch:0,yaw:0,roll:0,
       brake:false,onWall:false,contact:0,avoid:0,avoidTime:0};
   }
   function newRace(storm=false,auto=true,practice=false){
@@ -201,11 +201,18 @@
     const slip=clamp((Math.abs(load)/grip-.95)/.98,0,1);
     r.slide=ease(r.slide,slip,slip>r.slide?13:7,dt);
     p.speed=Math.max(0,p.speed-r.slide*dt*10.5);
+    // A thumb already provides a proportional input. Smooth keyboard steps only.
     const steer=Number(!!input.right)-Number(!!input.left);
-    p.steer=ease(p.steer,steer,steer?14:18,dt);
+    const touch=Number.isFinite(input.axis);
+    if(touch)p.returnTime=.11;
+    else p.returnTime=steer?0:Math.max(0,p.returnTime-dt);
+    if(touch)p.steer=clamp(input.axis,-1,1);
+    else p.steer=p.returnTime?0:ease(p.steer,steer,steer?14:18,dt);
     const outward=clamp(load*(.055+.115*r.slide),-6.2,6.2);
     const across=p.steer*Math.min(7.5,p.speed*.69)*(1-.48*r.slide);
-    p.dx=ease(p.dx,across-outward,(r.storm?5.7:8.8)*(1-.26*r.slide),dt);
+    const response=p.returnTime?(p.steer?34:45):(r.storm?5.7:8.8);
+    const rate=p.returnTime&&r.storm?response*.77:response;
+    p.dx=ease(p.dx,across-outward,rate*(1-.26*r.slide),dt);
     p.dx=clamp(p.dx,-p.speed*.78,p.speed*.78);
     p.x+=p.dx*dt;
     const side=Math.sign(p.x);

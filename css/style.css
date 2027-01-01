@@ -384,6 +384,31 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .controls .icon{width:55%;height:55%;stroke-width:2.6}
   .controls button.active{background:var(--gold);color:#101113;transform:scale(.96)}
   .controls button:focus{outline:none}
+  /* The whole rail accepts taps and drags, including the space between arrows. */
+  .controls .steer{
+    --diameter:clamp(42px,6.6vw,56px);
+    flex:0 0 clamp(116px,34vw,178px);height:clamp(66px,10vw,80px);
+    align-items:stretch;gap:0;border-radius:54px;touch-action:none;
+    background:linear-gradient(#182130e8,#0a0f1be8);border:2px solid #ffffff9e;
+    box-shadow:0 3px 16px #0003,inset 0 2px 1px #ffffff19;
+    -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none
+  }
+  .steer::before{content:"";position:absolute;inset:50% 18% auto;height:4px;translate:0 -50%;border-radius:3px;background:#070c14;box-shadow:0 1px #fff2}
+  .controls .steer button,.controls .steer button.active{
+    width:50%;height:100%;position:relative;background:transparent;
+    border:0;box-shadow:none;color:white;transform:none;border-radius:40px
+  }
+  .steer button:first-of-type{justify-items:start;padding-left:7%}
+  .steer button:last-of-type{justify-items:end;padding-right:7%}
+  .controls .steer .icon{width:clamp(22px,4vw,30px);height:auto;stroke-width:3}
+  .steer .stick{
+    position:absolute;left:50%;top:50%;width:var(--diameter);height:var(--diameter);
+    border-radius:50%;pointer-events:none;z-index:1;will-change:transform;
+    background:linear-gradient(150deg,#ffe36a 0%,var(--gold) 60%,#e8a100);
+    border:2px solid #fff6ad;box-shadow:0 3px 9px #0009,inset 0 -3px 1px #b4670038;
+    transform:translate3d(-50%,-50%,0)
+  }
+  .steer .stick::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:38%;translate:-50% -50%;border-radius:3px;background:#573c03;box-shadow:-6px 0 #573c03,6px 0 #573c03}
   .pedals button[data-drive=boost]{position:absolute;top:-65px;right:0;width:55px;height:55px;display:grid;place-items:center;color:var(--gold);border-color:var(--gold)}
   .pedals button[data-drive=boost].active{color:#141416}
   .pedals button:not(:first-child){border-radius:13px;font:700 .9rem/1 var(--display);text-transform:uppercase;gap:6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -527,7 +552,7 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .race-logo .flag{width:1.2em}
 }
 
-/* Driver sign-in and timing screens */
+/* Race results and graphics settings */
 #game:has(#hud:not([hidden])) .toolbox{display:none}
 #game .toolbox{display:flex;gap:9px;align-items:center;justify-content:center;width:auto;padding:0 17px;font:700 1.13rem var(--display);text-transform:uppercase;letter-spacing:.025em;border-radius:40px}
 #game .toolbox svg{width:21px;color:var(--gold)}
@@ -535,29 +560,14 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 .race-copy{width:min(570px,49vw)}
 .race-copy h2{font-size:clamp(3.6rem,7.2vw,8rem);margin-block:.8rem}
 #game #race-tip:empty{display:none}
-#driver-entry{width:min(395px,100%);margin-top:1.3rem}
-.driver-field{display:flex;gap:.68rem;align-items:center;padding:.78rem .95rem;border:1px solid #ffffff5c;border-left:3px solid var(--gold);background:#10151ee6}
-.driver-field:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-.driver-field svg{color:var(--gold);width:20px;flex:none}
-.driver-field span,.card-data small{font:700 1rem/1 var(--display);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase}
-.driver-field input{background:transparent;min-width:0;flex:1;color:#fff;border:none;border-left:1px solid #fff4;outline:none;border-radius:0;padding:0 .6rem;font:700 1.03rem/1.4 DM,Arial,sans-serif}
-.driver-field input::placeholder{color:#babfc9;font-weight:400}
-#driver-error:not(:empty){display:block;font-size:.9rem;margin-top:.45rem;color:#ffb39d}
-.share-choice{display:flex;gap:.55rem;align-items:center;font-size:.86rem;line-height:1.35;margin-top:.7rem}
-.share-choice input{accent-color:var(--gold);width:18px;height:18px;flex:none}
 .options,.race-actions,.keys{margin-top:1.2rem}
 .options{display:flex;gap:1.1rem;align-items:center}
 .auto{padding:0}
 #scorecard{width:min(440px,100%);background:#0e1521eb;border-top:3px solid var(--gold);padding:1.14rem 1.22rem .95rem}
-.card-head,#card-open,.card-data,.tool-top,.tool-filters,.board-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-head{font-weight:700;overflow-wrap:anywhere}
-#card-award{color:var(--gold);font-weight:400;font-size:.9rem}
-.card-data{margin:.9rem 0 1rem}
-.card-data small{color:#bdc7d4;font-size:.86rem}
+.card-data,.tool-top,.graphics-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-data{margin:0}
+.card-data small{font:700 .86rem/1 var(--display);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;color:#bdc7d4}
 .card-data b{display:block;transform:skewX(-6deg);font:700 clamp(1.45rem,2.6vw,2.4rem)/1.25 var(--display);font-variant-numeric:tabular-nums}
-#card-open{width:100%;font:700 1.16rem/1.3 var(--display);letter-spacing:.03em;text-transform:uppercase;border-top:1px solid #fff3;padding:.72rem 0 .38rem;text-align:left}
-#card-open span:last-child{color:var(--gold)}
-#card-status{font-size:.85rem;line-height:1.4;color:#ced5e1;display:block}
 #pit-tools{color:#f7f8fa;background:linear-gradient(140deg,#1b2535,#0b0f17 72%);border:1px solid #ffffff42;border-top:4px solid var(--gold);width:min(590px,96vw);max-width:96vw;max-height:93dvh;padding:clamp(16px,3vw,32px);margin:auto;overflow:auto;overscroll-behavior:contain;box-shadow:0 32px 140px #0009}
 #pit-tools::backdrop{background:#03070eb5;backdrop-filter:blur(7px)}
 #pit-tools .kicker{color:var(--gold);font-size:.91rem}
@@ -565,23 +575,8 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 #pit-tools p{font:400 .92rem/1.5 DM,Arial,sans-serif;color:#c6ceda;margin:1rem 0}
 .tool-top{align-items:flex-start}
 .tool-top .game-icon{flex:none}
-.tool-filters{margin-top:1.3rem}
-.tool-filters select{font:700 .93rem DM,Arial,sans-serif;color:white;background:#0b101b;border:1px solid #fff5;padding:.66rem}
-.board-list{max-height:min(45dvh,430px);overflow:auto;background:#050b1577;min-height:122px}
-.board-list table{font-size:.95rem;width:100%;border-collapse:collapse;table-layout:fixed}
-.board-list th,.board-list td{padding:.75rem .42rem;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid #fff2}
-.board-list th{position:sticky;top:0;background:#2a3442;font:700 .93rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:#e2ebf6}
-.board-list :is(th,td):nth-child(1){width:14%;text-align:center;font-weight:700}
-.board-list :is(th,td):nth-child(2){text-align:left;width:37%;overflow-wrap:anywhere}
-.board-list td:nth-child(3){font-weight:700}
-.board-list tr.mine{box-shadow:inset 3px 0 var(--gold);background:#ffcc0014}
-.board-list tr[data-podium="1"]{color:var(--gold);font-weight:700}
-.board-list tr[data-podium="2"] td:first-child{color:#c0daff}
-.board-list tr[data-podium="3"] td:first-child{color:#efa67d}
-#pit-tools #board-empty{padding:1rem;text-align:center}
-#board-empty:empty{display:none}
-.board-foot{padding-top:1rem;font-size:.89rem;color:#ced6df}
-.board-foot button{font:700 1.04rem var(--display);text-transform:uppercase;padding:.56rem 1.19rem;background:var(--gold);color:var(--ink);transform:skew(-6deg)}
+.graphics-foot{padding-top:1rem;font-size:.89rem;color:#ced6df}
+.graphics-foot button{font:700 1.04rem var(--display);text-transform:uppercase;padding:.56rem 1.19rem;background:var(--gold);color:var(--ink);transform:skew(-6deg)}
 .quality-choices{display:grid;gap:.48rem}
 .quality-choices button{display:grid;grid-template-columns:5rem 1fr 1rem;gap:.35rem;align-items:center;text-align:left;padding:.85rem 1rem;border:1px solid #fff3;background:#131b28;font-size:.89rem;line-height:1.4;color:#bbc6d5}
 .quality-choices button strong{font:700 1.3rem var(--display);text-transform:uppercase;color:white}
@@ -597,20 +592,14 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 @media(max-width:780px){
  #game .toolbox{width:40px;height:40px;padding:0}
  #game .toolbox span{display:none}
- .board-list table{font-size:.85rem}
- .board-list td,.board-list th{padding:.61rem .25rem}
  .quality-choices button{grid-template-columns:4.1rem 1fr 1rem;padding:.71rem;font-size:.82rem}
- .tool-filters select{padding:.54rem;font-size:.85rem}
 }
 @media(max-width:770px) and (orientation:portrait){
  #game-panel{padding:clamp(68px,10dvh,95px) 5vw 12px;align-items:flex-start}
  .race-copy{width:100%;margin:0}
  .race-copy h2{font-size:clamp(2.55rem,12.7vw,4.5rem);margin:.5rem 0}
  .race-copy p{font-size:.93rem}
- #driver-entry,.options,.race-actions{margin-top:.8rem}
- .driver-field{padding:.61rem .75rem;gap:.45rem}
- .driver-field span{font-size:.91rem}
- .driver-field input{font-size:1rem;padding-right:0}
+ .options,.race-actions{margin-top:.8rem}
  .options{gap:.65rem;flex-wrap:wrap}
  .conditions button,.auto{font-size:.83rem;gap:.4rem}
  .conditions button{padding:.68rem .8rem}
@@ -618,18 +607,13 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
  .touch-tip{margin-top:.7rem;font-size:.78rem}
  .race-actions .action{min-height:44px;padding-block:.66rem}
  #scorecard{padding:.8rem .9rem}
- .card-data{margin:.65rem 0}
- #card-open{font-size:1rem}
+ .card-data small{font-size:.76rem}
 }
 @media(max-width:390px){
  .game-bar{left:8px}
  .race-logo{gap:6px;font-size:1rem}
- .driver-field svg{display:none}
  .conditions button{padding:.65rem .6rem}
  .conditions .icon{width:16px}
- .board-list table{font-size:.77rem}
- .board-list th{font-size:.8rem}
- .board-list :is(th,td):nth-child(2){width:32%}
 }
 @media(max-width:350px){
  .race-logo .flag{display:none}
@@ -643,31 +627,36 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
  #game-panel{padding-top:68px}
  #game-panel .touch-tip,#game-panel .keys{display:none}
  .race-copy p{line-height:1.34;font-size:.88rem}
- #driver-entry,.options,.race-actions{margin-top:.58rem}
+ .options,.race-actions{margin-top:.58rem}
 }
 @media(max-height:600px) and (orientation:landscape){
  .race-copy{width:min(58vw,470px);margin-block:auto}
  #game-panel{padding:54px 4vw 12px}
  #game-panel .race-copy h2{font-size:clamp(2.3rem,10.1dvh,3.2rem);margin-block:.35rem}
  .race-copy p{max-width:48ch;line-height:1.4;font-size:.87rem}
- #driver-entry,.options,.race-actions,.touch-tip{margin-top:.58rem}
- .driver-field{padding:.46rem .7rem}
+ .options,.race-actions,.touch-tip{margin-top:.58rem}
  .conditions button{padding:.62rem .77rem}
  .touch-tip{display:none}
  #game .toolbox{height:38px;font-size:1rem}
  #scorecard{padding:.52rem .7rem}
- .card-data{margin:.35rem 0}
- #card-open{padding:.42rem 0 .16rem;font-size:.96rem}
- #card-status,.card-data small,#card-award{font-size:.76rem}
- .card-head{font-size:.89rem}
+ .card-data small{font-size:.76rem}
 }
 @media(max-height:380px) and (orientation:landscape), (max-width:650px) and (orientation:landscape){
  #race-tip{font-size:.8rem}
- .race-copy:has(#driver-entry:not([hidden])) #race-tip{display:none}
- .driver-field svg{display:none}
  .conditions button,.auto{font-size:.79rem}
  .conditions button{padding:.56rem}
  #game-panel .action{min-width:0;font-size:.86rem;padding-inline:.66rem}
  .race-actions{gap:.7rem}
 }
 #pit-tools #hide-tool{position:static}
+
+@media(max-width:370px){
+  .controls .steer{flex-basis:clamp(108px,33vw,120px);height:62px;--diameter:40px}
+}
+@media(max-height:600px) and (orientation:landscape) and (max-width:735px){
+  .speedo{right:32%}
+}
+@media(orientation:landscape) and (max-width:570px){
+  .speedo{right:50%;font-size:.74rem}
+  .controls .steer{flex-basis:30vw}
+}

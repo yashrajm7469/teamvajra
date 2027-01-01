@@ -996,9 +996,11 @@
     // Auto can move down quickly and waits for sustained headroom to move up.
     const tiers=['low','medium','high','ultra'];
     const hardware=globalThis.navigator||{};
+    const touch=matchMedia('(pointer: coarse)').matches;
     const pick=()=>{
       const cores=hardware.hardwareConcurrency||4,ram=hardware.deviceMemory||4;
       if(!renderer.gpu)return cores>=6?1:0;
+      if(touch)return ram<3||cores<=4?0:cores>=8&&ram>=8?2:1;
       return ram<3||cores<=2?0:cores>=8&&ram>=8?3:cores>=4&&ram>=4?2:1;
     };
     let mode='auto',tier=pick(),windowStart=0,frames=0,cameraView=0,headroom=0;
@@ -1023,10 +1025,10 @@
         const now=performance.now();
         if(!windowStart)windowStart=now;
         frames++;
-        if(now-windowStart>=1800){
+        if(now-windowStart>=(touch?900:1800)){
           const rate=1000*frames/(now-windowStart);
           headroom=rate>55?headroom+1:0;
-          const next=clamp(tier+(rate<31?-1:headroom>=4?1:0),0,3);
+          const next=clamp(tier+(rate<(touch?42:31)?-1:headroom>=(touch?8:4)?1:0),0,3);
           if(next!==tier){tier=next;resize();headroom=0;}
           windowStart=now;frames=0;
         }

@@ -6,7 +6,14 @@
   const controls=dialog.querySelector('.controls'), options=dialog.querySelector('.options');
   const buttons=Array.from(controls.querySelectorAll('button'));
   const sound=V.createSound(),mute=$('sound-toggle');
-  const timing=V.timing;
+  const tools=$('pit-tools'),tiers=Array.from(document.querySelectorAll('[data-tier]'));
+  let quality='auto';
+  try{
+    const saved=localStorage.getItem('vajra-graphics');
+    if(tiers.some(b=>b.dataset.tier===saved))quality=saved;
+  }catch{}
+  const steer=controls.querySelector('.steer'),stick=steer.querySelector('.stick');
+  let finger=null,centre=0,travel=0,tap=0;
   const held=new Map();
   const actions={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'gas',KeyW:'gas',
     KeyS:'brake',ArrowDown:'brake',Space:'boost',ShiftLeft:'boost'};
@@ -43,13 +50,22 @@
   mute.onclick=()=>{if(sound.available)sound.toggle();syncAudio();};
   syncAudio();
   function updateInputs(){
+    const keys=new Set(held.values());
     for(const b of buttons){
       const key=b.dataset.drive;
-      driving[key]=Array.from(held.values()).includes(key);
+      driving[key]=keys.has(key);
       b.classList.toggle('active',driving[key]);
     }
   }
-  function release(){held.clear();updateInputs();}
+  function centreStick(){
+    finger=null;
+    driving.axis=undefined;
+    stick.style.transform='';
+  }
+  function release(){
+    held.clear();updateInputs();
+    tap=0;centreStick();
+  }
   const playing=()=>state==='countdown'||state==='running';
   function displayHUD(){
     const p=race.p,g=V.guide(race),corner=g.turn;
@@ -87,16 +103,31 @@
     setText('practice',practice?'Full race':'Hairpin challenge');
     setText('restart','Race menu');
     options.hidden=state!=='ready';
-    timing.menu(state==='ready',practice);
+    $('scorecard').hidden=state!=='finished'||practice;
     setText('counter','');setText('race-title',title);
     setText('race-tip',message);setText('start',label);
-    setText('record',(storm?'Storm':'Sunset')+' · '+(best()?'Device best '+format(best()):practice?'Turn 1 · 111 m':'2 laps × 750 m'));
+    setText('record',(storm?'Storm':'Sunset')+' · '+(best()?'Best '+format(best()):practice?'Turn 1 · 111 m':'2 laps × 750 m'));
     start.focus({preventScroll:true});
   }
   function redraw(){
     if(!dialog.open||!scene)return;
     scene.resize(!playing());scene.render(race,state==='ready',false);
   }
+  function showQuality(){
+    for(const b of tiers)b.setAttribute('aria-pressed',String(quality===b.dataset.tier));
+    const {label,gpu}=scene.graphicsInfo();
+    setText('active-tier',(quality==='auto'?'Auto · ':'')+label+' · '+(gpu?'WebGL':'Software rendering'));
+  }
+  for(const b of tiers)b.onclick=()=>{
+    quality=b.dataset.tier;
+    try{localStorage.setItem('vajra-graphics',quality);}catch{}
+    scene.setQuality(quality);redraw();showQuality();
+  };
+  $('show-graphics').onclick=()=>{
+    if(playing()||tools.open)return;
+    showQuality();tools.showModal();
+  };
+  $('graphics-done').onclick=$('hide-tool').onclick=()=>tools.close();
   $('camera').onclick=()=>{
     if(scene){scene.nextCamera();redraw();}
   };
@@ -115,9 +146,8 @@
   }
   function open(){
     if(dialog.open)return;
-    $('share-score').checked=false;
     dialog.showModal();
-    if(!scene){scene=V.createScene();scene.setQuality(timing.quality());}
+    if(!scene){scene=V.createScene();scene.setQuality(quality);}
     grid();
   }
   function close(){
@@ -128,7 +158,7 @@
   document.querySelectorAll('[data-weather]').forEach(el=>el.onclick=()=>{storm=el.dataset.weather==='storm';grid();});
   $('throttle').onclick=()=>{auto=!auto;grid();};
   $('practice').onclick=()=>{practice=!practice;grid();};
-  $('restart').onclick=()=>{sound.stop();$('share-score').checked=false;practice=false;grid();};
+  $('restart').onclick=()=>{sound.stop();practice=false;grid();};
   new ResizeObserver(redraw).observe(dialog);
   window.addEventListener('vajra-renderer-restored',redraw);
   function suspend(){
@@ -142,8 +172,7 @@
   window.addEventListener('blur',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
   start.onclick=()=>{
-    if(playing()||!dialog.open||$('pit-tools').open)return;
-    if(state!=='paused'&&!timing.start(storm,practice))return;
+    if(playing()||!dialog.open||tools.open)return;
     cancelAnimationFrame(frame);
     if(state!=='paused'){
       countdown=3;previousCount=0;lastCue=0;
@@ -168,8 +197,11 @@
       const result=race.clean?format(race.time)+stamp:reason;
       present(race.clean?'Clean turn':'Try again',result+' · Apex '+Math.round(race.apexSpeed*3.6)+' km/h','Retry');
     }else{
-      present(race.rank===1?'Race win':'Finish','','Race again');
-      timing.finish(race);
+      const fastest=Math.min(race.firstLap-race.gridTime,race.time-race.firstLap);
+      setText('card-time',format(race.time));
+      setText('card-lap',format(fastest));
+      setText('card-place',race.rank+' / 5');
+      present(race.rank===1?'Race win':'Finish',record?'New personal best!':'','Race again');
     }
     // Offer direct rematch and a way back to weather and throttle options.
     $('restart').hidden=false;
@@ -192,7 +224,11 @@
     if(state==='running'){
       accum+=driveTime;
       while(accum>=1/90&&!race.p.finish){
+        // Preserve a brief tap even when down and up fall between frames.
+        if(tap&&finger===null)driving.axis=tap;
         V.simulate(race,driving,1/90,sound.cue);
+        if(finger===null)driving.axis=undefined;
+        tap=0;
         accum-=1/90;
       }
       if(race.time>.58)setText('counter','');
@@ -204,7 +240,7 @@
   }
 
   document.addEventListener('keydown',e=>{
-    if(!dialog.open||timing.blocked())return;
+    if(!dialog.open||tools.open)return;
     if(e.code==='KeyC'&&!e.repeat){$('camera').click();return;}
     if(e.code==='KeyM'&&!e.repeat){mute.click();return;}
     if(e.code==='KeyP'&&!e.repeat){
@@ -216,9 +252,32 @@
     if(!e.repeat){held.set(e.code,actions[e.code]);updateInputs();}
   });
   document.addEventListener('keyup',e=>{if(held.delete(e.code))updateInputs();});
-  // Track every finger separately so steering, brake and boost can overlap.
-  const steer=controls.querySelector('.steer');
-  timing.connect(()=>scene,()=>storm,()=>start.click(),redraw);
+  // Cache the rail geometry on contact. Dragging only updates the axis and transform.
+  function turn(clientX){
+    const x=clientX-centre;
+    const axis=Math.sign(x)*V.clamp((Math.abs(x)-3)/(travel-3),0,1);
+    if(axis===driving.axis)return;
+    driving.axis=axis;
+    tap=state==='running'?axis:0;
+    stick.style.transform='translate3d(calc(-50% + '+(axis*travel)+'px),-50%,0)';
+  }
+  steer.onpointerdown=e=>{
+    if(!playing()||finger!==null)return;
+    e.preventDefault();
+    const bounds=steer.getBoundingClientRect();
+    centre=bounds.left+bounds.width/2;
+    travel=Math.max(12,(bounds.width-stick.offsetWidth)/2-8);
+    finger=e.pointerId;
+    steer.setPointerCapture(finger);
+    turn(e.clientX);
+  };
+  steer.onpointermove=e=>{if(e.pointerId===finger)turn(e.clientX);};
+  steer.onpointerup=steer.onpointercancel=steer.onlostpointercapture=e=>{
+    if(e.pointerId!==finger)return;
+    if(e.type!=='pointerup')tap=0;
+    centreStick();
+  };
+  steer.oncontextmenu=e=>e.preventDefault();
   // Standalone edition opens on the track. The website can deep-link to #race.
   if(document.body.hasAttribute('data-arcade')){
     dialog.querySelector('.close').hidden=true;
@@ -229,17 +288,13 @@
     });
     open();
   }else if(location.hash==='#race')open();
+  // Pedals have separate pointer captures so a second thumb can brake or boost.
   for(const button of buttons){
+    if(steer.contains(button))continue;
     button.onpointerdown=e=>{
       if(!playing())return;
       e.preventDefault();button.setPointerCapture(e.pointerId);
       held.set(e.pointerId,button.dataset.drive);updateInputs();
-    };
-    button.onpointermove=e=>{
-      if(!held.has(e.pointerId)||!steer.contains(button))return;
-      const bounds=steer.getBoundingClientRect();
-      const direction=e.clientX<bounds.left+bounds.width/2?'left':'right';
-      if(direction!==held.get(e.pointerId)){held.set(e.pointerId,direction);updateInputs();}
     };
     button.onlostpointercapture=button.onpointerup=button.onpointercancel=e=>{
       if(held.delete(e.pointerId))updateInputs();

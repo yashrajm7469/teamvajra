@@ -7,16 +7,14 @@
   <title>Vajra Sprint · Loni Circuit</title>
   <meta name="description" content="Race Team Vajra’s go-kart or practise the first hairpin on the Loni Circuit.">
   <link rel="icon" href="assets/images/crest.webp">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=27-01-touch">
   <script defer src="js/kart.js"></script>
-  <script defer src="js/circuit.js"></script>
+  <script defer src="js/circuit.js?v=27-01-touch"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
-  <script defer src="js/scene.js"></script>
+  <script defer src="js/scene.js?v=27-01-touch"></script>
   <script defer src="js/sound.js"></script>
-  <script defer src="js/config.js"></script>
-  <script defer src="js/timing.js"></script>
-  <script defer src="js/game.js"></script>
+  <script defer src="js/game.js?v=27-01-touch"></script>
 </head>
 <body data-arcade>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -41,7 +39,6 @@
     <canvas id="weather" aria-hidden="true"></canvas>
     <div class="game-bar">
       <div class="race-logo"><svg class="flag"><use href="#check"/></svg>Vajra Sprint</div>
-      <button class="game-icon toolbox" id="show-board" aria-label="Leaderboard" title="Leaderboard"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v2a5 5 0 0 0 5 5m11-7h4v2a5 5 0 0 1-5 5m-5 2v5m-5 2h10m-7-2h4"/></svg><span>Leaderboard</span></button>
       <button class="game-icon toolbox" id="show-graphics" aria-label="Graphics settings" title="Graphics settings"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Graphics</span></button>
       <button id="camera" class="game-icon" aria-label="Change camera" title="Change camera (C)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
       <button id="sound-toggle" class="game-icon" aria-label="Mute sound" aria-pressed="true" title="Sound (M)"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="wave" d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -64,20 +61,8 @@
         <div class="kicker"><svg class="flag"><use href="#check"/></svg><span id="record">2 laps · 750 m each</span></div>
         <h2 id="race-title">Loni Circuit</h2>
         <p id="race-tip">Five karts. Two laps. Get ahead before the hairpin.</p>
-        <div id="driver-entry">
-          <label class="driver-field" for="driver-name">
-            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"/><path d="M4 21v-2.2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6V21"/></svg>
-            <span>Driver name</span>
-            <input id="driver-name" name="nickname" placeholder="Enter nickname" maxlength="24" required autocomplete="nickname" autocapitalize="words" enterkeyhint="go" aria-describedby="driver-error">
-          </label>
-          <span id="driver-error" role="alert"></span>
-          <label class="share-choice" id="share-choice" hidden><input type="checkbox" id="share-score"> Publish my nickname and times on the public leaderboard</label>
-        </div>
         <div id="scorecard" hidden>
-          <div class="card-head"><span id="card-name"></span><span id="card-award"></span></div>
           <div class="card-data"><div><small>Race time</small><b id="card-time"></b></div><div><small>Fastest lap</small><b id="card-lap"></b></div><div><small>Race place</small><b id="card-place"></b></div></div>
-          <button id="card-open"><span id="card-rank"></span><span>Leaderboard ↗</span></button>
-          <span role="status" id="card-status"></span>
         </div>
         <div class="options">
           <div class="conditions" role="group" aria-label="Track conditions">
@@ -92,27 +77,15 @@
           <button class="action secondary" id="restart" hidden>Race menu</button>
         </div>
         <div class="keys">A/D steer · W gas · S brake · Space boost · P pause · C camera</div>
-        <div class="touch-tip">Steer on the left. Hold the lightning bolt for boost.</div>
+        <div class="touch-tip">Tap an arrow to turn or slide the joystick for finer control.</div>
       </div>
     </div>
     <dialog id="pit-tools" aria-labelledby="tool-title">
       <div class="tool-top">
-        <div><div class="kicker"><svg class="flag"><use href="#check"/></svg>Vajra Sprint</div><h2 id="tool-title">Leaderboard</h2></div>
+        <div><div class="kicker"><svg class="flag"><use href="#check"/></svg>Vajra Sprint</div><h2 id="tool-title">Graphics</h2></div>
         <button id="hide-tool" class="game-icon close" aria-label="Back to race menu"><svg class="icon"><use href="#close"/></svg></button>
       </div>
-      <div id="timing-board">
-        <div class="tool-filters">
-          <div class="conditions" role="group" aria-label="Leaderboard conditions"><button id="board-sunset">Sunset</button><button id="board-storm">Storm</button></div>
-          <select id="board-source" aria-label="Ranking source"><option value="local">This device</option><option value="online">Online</option></select>
-        </div>
-        <p id="board-note"></p>
-        <div class="board-list">
-          <table><thead><tr><th>Rank</th><th>Driver</th><th>Race time</th><th>Best lap</th></tr></thead><tbody id="places"></tbody></table>
-          <p id="board-empty" role="status"></p>
-        </div>
-        <div class="board-foot"><span id="board-summary"></span><button id="board-refresh">Refresh</button></div>
-      </div>
-      <div id="graphics" hidden>
+      <div id="graphics">
         <p>Choose a preset for the track, spectators, lighting and effects.</p>
         <div class="quality-choices" role="group" aria-label="Graphics quality">
           <button data-tier="auto"><strong>Auto</strong><span>Adjust while racing to keep controls responsive</span></button>
@@ -121,11 +94,12 @@
           <button data-tier="high"><strong>High</strong><span>Sharper textures, sky and denser crowds</span></button>
           <button data-tier="ultra"><strong>Ultra</strong><span>Highest resolution, full stands and extra spray</span></button>
         </div>
-        <div class="board-foot"><span id="active-tier" role="status"></span><button id="graphics-done">Done</button></div>
+        <div class="graphics-foot"><span id="active-tier" role="status"></span><button id="graphics-done">Done</button></div>
       </div>
     </dialog>
     <div class="controls" hidden>
-      <div class="steer">
+      <div class="steer" role="group" aria-label="Steering joystick">
+        <span class="stick" aria-hidden="true"></span>
         <button data-drive="left" aria-label="Steer left"><svg class="icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <button data-drive="right" aria-label="Steer right"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>

@@ -6,11 +6,9 @@ This is a static website for the student go-kart team of Pravara Rural Engineeri
 
 Extract the ZIP and open `index.html` in a current browser. The site uses local files and needs no installation, server, API key or build command. Keep the folders next to `index.html`.
 
-## Racing and shared scores
+## Play Vajra Sprint
 
-Open `play.html` or press **Play game**. Enter a nickname of up to 18 characters. Finish both laps to see your race place, two-lap time, fastest lap and best-time rank. Use the trophy to compare times. The quickest finish ranks first. Each nickname keeps its fastest run in each weather mode. Equal times tie. Hairpin practice stays separate.
-
-The board starts in **This device** mode. For a leaderboard across multiple devices, follow [leaderboard/SETUP.md](leaderboard/SETUP.md) when you are ready. The included Cloudflare Worker and D1 schema are inactive until you publish them and set the Worker URL. The static site works independently.
+Open `play.html` or press **Play game**. Select **Start race** for two laps or **Hairpin challenge** to practise the first bend. The finish screen shows your position in the race, total time and fastest lap. Only personal bests are saved in your browser. No sign-in or database is needed.
 
 ## Publish with GitHub Pages
 
@@ -20,7 +18,7 @@ The board starts in **This device** mode. For a leaderboard across multiple devi
 
 1. Sign in to GitHub and create a repository, for example `team-vajra`. Use a public repository if you have GitHub Free. Confirm that all names, photographs and artwork are cleared for public use.
 2. Open the repository and choose **Add file → Upload files**. In a new, empty repository you can use the **uploading an existing file** link instead.
-3. Drag in the extracted `index.html`, `play.html`, `assets`, `css`, `js`, `leaderboard` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
+3. Drag in the extracted `index.html`, `play.html`, `assets`, `css`, `js` and `README.md` together. Preserve the folders. Commit to `main`. Verify that `index.html` appears at the top level of the repository.
 4. Under **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose **main** and **/(root)**, then select **Save**.
 5. When GitHub finishes deploying, open **Settings → Pages → Visit site**. A project repository named `team-vajra` normally appears at `https://YOUR-USERNAME.github.io/team-vajra/`.
 
@@ -42,9 +40,6 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `js/circuit.js` | Track layout, lap length, grip, steering, rivals and collisions |
 | `js/models.js` | Racing bodywork, engine, driver, helmet and trees |
 | `js/spectators.js` | Stands, spectator models, waving hands and flags |
-| `js/config.js` | Optional shared scoreboard URL |
-| `js/timing.js` | Nickname handling, local and shared times, rankings and graphics menu |
-| `leaderboard/` | Setup guide, database schema and optional Worker source |
 | `js/scene.js` | Camera, track scenery, weather, WebGL rendering and Canvas 2D fallback |
 | `js/sound.js` | Engine pitch, tyre noise, wind, thunder, boost and race signals |
 | `js/game.js` | Game menus, keyboard and touch controls, timing and best times |
@@ -82,7 +77,7 @@ The game checks your speed at the apex, the centre of the bend. A small margin a
 
 | Action | Desktop | Touchscreen |
 | --- | --- | --- |
-| Steer | A / D or left / right arrows | Hold or slide across the left and right buttons |
+| Steer | A / D or left / right arrows | Tap or hold either arrow for a full turn. Slide the gold stick for partial steering. Lift to centre it. |
 | Accelerate | W or up arrow | Hold the gas pedal |
 | Brake | S or down arrow | Hold the brake pedal |
 | Boost | Space | Hold the lightning bolt |
