@@ -16,16 +16,17 @@
   <title>Team Vajra — Go-Kart Racing | PREC Loni</title>
   <meta name="description" content="Meet Team Vajra, the student go-kart team of Pravara Rural Engineering College, Loni. Explore our Edgeline 2027 kart in 3D and race in Vajra Sprint.">
   <link rel="icon" href="assets/images/crest.webp">
+  <link rel="preload" href="js/intro.js?v=27-01-grid" as="script">
   <link rel="preload" href="assets/images/race.webp" as="image">
-  <link rel="stylesheet" href="css/style.css?v=27-01-college">
+  <link rel="stylesheet" href="css/style.css?v=27-01-grid">
   <script defer src="js/site.js?v=27-01-secure"></script>
   <script defer src="js/kart.js"></script>
-  <script defer src="js/circuit.js?v=27-01-manual"></script>
+  <script defer src="js/circuit.js?v=27-01-grid"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
   <script defer src="js/scene.js?v=27-01-touch"></script>
   <script defer src="js/sound.js"></script>
-  <script defer src="js/game.js?v=27-01-secure"></script>
+  <script defer src="js/game.js?v=27-01-grid"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -41,8 +42,35 @@
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     <symbol id="spin" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6"/></symbol>
     <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+      <g id="word-team" transform="translate(47 2) skewX(-10)">
+        <path d="M0 0h96v29H66v105H29V29H0zM102 0h85v29h-49v23h43v27h-43v26h43v29h-79z"/>
+        <path fill-rule="evenodd" d="M213 0h56l24 134h-38l-3-22h-26l-3 22h-36zm26 23-9 62h18z"/>
+        <path d="M298 0h48l13 66 14-66h48v134h-34V55l-16 79h-25l-16-79v79h-32z"/>
+      </g>
+      <path id="word-stripes" fill="#ffcb00" d="M481 2h15l-41 134h-15zm23 0h15l-41 134h-15zm23 0h15l-41 134h-15z"/>
+      <g id="word-vajra" transform="translate(23.5 146) skewX(-10)">
+        <path d="M0 0h39l12 100L65 0h38L77 135H26z"/>
+        <path fill-rule="evenodd" d="M121 0h56l25 135h-37l-3.5-22h-27l-3.5 22H93zm27.5 23-10 63h19z"/>
+        <path d="M218 0h75v111l-24 24h-45l-18-19V79h35v26h15V29h-38z"/>
+        <path fill-rule="evenodd" d="M303 0h79l19 19v48l-15 14 20 54h-39l-16-48h-11v48h-37zm37 28v33h19l5-5V33l-5-5z"/>
+        <path fill-rule="evenodd" d="M435 0h56l25 135h-37l-3.5-22h-27l-3.5 22H407zm27.5 23-10 63h19z"/>
+      </g>
   </defs>
 </svg>
+<dialog id="intro" aria-label="Team Vajra intro">
+  <div class="intro-track" aria-hidden="true">
+    <div class="intro-flank"></div><div class="intro-flank"></div>
+    <div class="intro-lockup">
+      <div class="grid-lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 542 284" fill="currentColor">
+        <use href="#word-team"/><use href="#word-vajra"/><use href="#word-stripes"/>
+      </svg>
+      <div class="intro-line">PREC Loni <svg class="flag"><use href="#check"/></svg> Go-Kart Racing</div>
+    </div>
+  </div>
+  <button class="close" type="button">Skip intro <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6m8-12 6 6-6 6"/></svg></button>
+</dialog>
+<script src="js/intro.js?v=27-01-grid"></script>
 <a href="#main" class="skip">Skip to content</a>
 <header>
   <div class="wrap topbar">
@@ -67,19 +95,7 @@
           <h1>
             <span class="sr">Team Vajra</span>
             <svg class="title-art" viewBox="0 0 542 284" aria-hidden="true" fill="currentColor">
-              <g transform="translate(47 2) skewX(-10)">
-                <path d="M0 0h96v29H66v105H29V29H0zM102 0h85v29h-49v23h43v27h-43v26h43v29h-79z"/>
-                <path fill-rule="evenodd" d="M213 0h56l24 134h-38l-3-22h-26l-3 22h-36zm26 23-9 62h18z"/>
-                <path d="M298 0h48l13 66 14-66h48v134h-34V55l-16 79h-25l-16-79v79h-32z"/>
-              </g>
-              <path fill="#ffcb00" d="M481 2h15l-41 134h-15zm23 0h15l-41 134h-15zm23 0h15l-41 134h-15z"/>
-              <g transform="translate(23.5 146) skewX(-10)">
-                <path d="M0 0h39l12 100L65 0h38L77 135H26z"/>
-                <path fill-rule="evenodd" d="M121 0h56l25 135h-37l-3.5-22h-27l-3.5 22H93zm27.5 23-10 63h19z"/>
-                <path d="M218 0h75v111l-24 24h-45l-18-19V79h35v26h15V29h-38z"/>
-                <path fill-rule="evenodd" d="M303 0h79l19 19v48l-15 14 20 54h-39l-16-48h-11v48h-37zm37 28v33h19l5-5V33l-5-5z"/>
-                <path fill-rule="evenodd" d="M435 0h56l25 135h-37l-3.5-22h-27l-3.5 22H407zm27.5 23-10 63h19z"/>
-              </g>
+              <use href="#word-team"/><use href="#word-stripes"/><use href="#word-vajra"/>
             </svg>
           </h1>
           <p class="college">
@@ -222,7 +238,7 @@
       <button class="game-icon close" aria-label="Close game"><svg class="icon"><use href="#close"/></svg></button>
     </div>
     <div id="hud" hidden>
-      <div class="timing"><div><small id="pos-title">Pos</small><b id="position">5/5</b></div><div><small id="lap-title">Lap</small><b id="lap">1/2</b></div><div><small>Time</small><b id="clock">0:00.00</b></div></div>
+      <div class="timing"><div><small id="pos-title">Pos</small><b id="position">5/5</b></div><div><small id="lap-title">Lap</small><b id="lap">1/2</b></div><div><small>Time</small><b id="clock">0:00.00</b></div><span id="race-level"></span></div>
       <canvas id="map" width="330" height="196" aria-label="Circuit map"></canvas>
       <div class="corner-guide" id="guide" hidden>
         <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 37V23Q9 13 19 13H35M25 3L35 13 25 23"/></svg>
@@ -236,10 +252,19 @@
       <div class="race-copy">
         <div class="kicker"><svg class="flag"><use href="#check"/></svg><span id="record">2 laps · 750 m each</span></div>
         <h2 id="race-title">Loni Circuit</h2>
-        <p id="race-tip">Five karts. Two laps. Get ahead before the hairpin.</p>
+        <p id="race-tip" aria-live="polite">Five karts. Two laps. Get ahead before the hairpin.</p>
         <div id="scorecard" hidden>
           <div class="card-data"><div><small>Race time</small><b id="card-time"></b></div><div><small>Fastest lap</small><b id="card-lap"></b></div><div><small>Race place</small><b id="card-place"></b></div></div>
         </div>
+        <fieldset id="difficulty" aria-describedby="race-tip">
+          <legend>Difficulty</legend>
+          <div class="levels">
+            <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+            <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+            <label><input type="radio" name="difficulty" value="extreme"><span>Extreme</span></label>
+          </div>
+        </fieldset>
         <div class="options">
           <div class="conditions" role="group" aria-label="Track conditions">
             <button data-weather="sunset" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 17h18M6 21h12M7 13a5 5 0 0 1 10 0M12 3v2M3 12h1m16 0h1M5 5l2 2m10 0 2-2"/></svg>Sunset</button>

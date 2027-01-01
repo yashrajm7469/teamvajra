@@ -7,10 +7,12 @@
   const buttons=Array.from(controls.querySelectorAll('button'));
   const sound=V.createSound(),mute=$('sound-toggle');
   const tools=$('pit-tools'),tiers=Array.from(document.querySelectorAll('[data-tier]'));
-  let quality='auto';
+  const levels=document.querySelectorAll('input[name="difficulty"]');
+  let quality='auto',level=V.difficulty('medium');
   try{
     const saved=localStorage.getItem('vajra-graphics');
     if(tiers.some(b=>b.dataset.tier===saved))quality=saved;
+    level=V.difficulty(localStorage.getItem('vajra-difficulty'));
   }catch{}
   const steer=controls.querySelector('.steer'),stick=steer.querySelector('.stick');
   let finger=null,centre=0,travel=0,tap=0;
@@ -22,7 +24,12 @@
   let frame=0,accum=0,last=0,countdown=0,previousCount=0;
   const bestTimes=Object.create(null);
   let lastCue=0;
-  const recordKey=()=>practice?'vajra-hairpin-standing-'+(storm?'storm':'sunset'):storm?'vajra-loni-storm-v2':'vajra-loni-sunset-v2';
+  function recordKey(){
+    const weather=storm?'storm':'sunset';
+    const key=practice?'vajra-hairpin-standing-'+weather:'vajra-loni-'+weather+'-v2';
+    // Existing records were set with Medium physics.
+    return level.id==='medium'?key:key+'-'+level.id;
+  }
   const format=seconds=>{
     const t=Math.round(seconds*100);
     return Math.floor(t/6000)+':'+(t%6000/100).toFixed(2).padStart(5,'0');
@@ -116,11 +123,15 @@
     setText('practice',practice?'Full race':'Hairpin challenge');
     setText('restart','Race menu');
     options.hidden=state!=='ready';
+    $('difficulty').hidden=state!=='ready';
     $('scorecard').hidden=state!=='finished'||practice;
     setText('counter','');setText('race-title',title);
     setText('race-tip',message);setText('start',label);
-    setText('record',(storm?'Storm':'Sunset')+' · '+(best()?'Best '+format(best()):practice?'Turn 1 · 111 m':'2 laps × 750 m'));
-    start.focus({preventScroll:true});
+    const conditions=(state==='ready'?'':level.name+' · ')+(storm?'Storm':'Sunset');
+    setText('record',conditions+' · '+(best()?'Best '+format(best()):practice?'Turn 1 · 111 m':'2 laps × 750 m'));
+    if(!options.contains(document.activeElement)&&!$('difficulty').contains(document.activeElement)){
+      start.focus({preventScroll:true});
+    }
   }
   function redraw(){
     if(!dialog.open||!scene)return;
@@ -144,15 +155,26 @@
   $('camera').onclick=()=>{
     if(scene){scene.nextCamera();redraw();}
   };
+  const raceTips={
+    easy:'Slower rivals, extra grip and stronger brakes.',
+    medium:'Balanced grip and pace.',
+    hard:'Faster rivals and longer braking distances.',
+    extreme:'Fastest rivals and least grip.'
+  };
   function grid(){
-    state='ready';race=V.newRace(storm,practice);
+    state='ready';race=V.newRace(storm,practice,level.id);
+    for(const input of levels)input.checked=input.value===level.id;
+    setText('race-level',level.name);
     document.querySelectorAll('[data-weather]').forEach(el=>{
       el.setAttribute('aria-pressed',String((el.dataset.weather==='storm')===storm));
     });
     if(practice){
       const speed=Math.round(V.guide(race).target*3.6);
-      present('Hairpin','Accelerate from rest. Slow to '+speed+' km/h for the right turn and stay inside the white lines.','Start run');
-    }else present('Loni Circuit',storm?'Reduced grip and low visibility. Brake early for the hairpins.':'Pass four rivals. Brake before the hairpins and boost on the straight.','Start race');
+      present('Hairpin','Aim for '+speed+' km/h at the first right turn. Stay inside the white lines.','Start run');
+    }else{
+      const hint=storm?'Brake early in the rain.':'Boost on the straights.';
+      present('Loni Circuit',raceTips[level.id]+' '+hint,'Start race');
+    }
     redraw();
   }
   function open(){
@@ -167,6 +189,12 @@
   dialog.addEventListener('close',close);
   document.querySelectorAll('[data-game]').forEach(el=>el.onclick=open);
   document.querySelectorAll('[data-weather]').forEach(el=>el.onclick=()=>{storm=el.dataset.weather==='storm';grid();});
+  for(const input of levels)input.onchange=()=>{
+    if(!input.checked||state!=='ready')return;
+    level=V.difficulty(input.value);
+    try{localStorage.setItem('vajra-difficulty',level.id);}catch{}
+    grid();
+  };
   $('practice').onclick=()=>{practice=!practice;grid();};
   $('restart').onclick=()=>{sound.stop();practice=false;grid();};
   new ResizeObserver(redraw).observe(dialog);
@@ -186,7 +214,7 @@
     cancelAnimationFrame(frame);
     if(state!=='paused'){
       countdown=3;previousCount=0;lastCue=0;
-      race=V.newRace(storm,practice);
+      race=V.newRace(storm,practice,level.id);
     }
     state=countdown>0?'countdown':'running';
     accum=0;last=performance.now();

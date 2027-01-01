@@ -6,6 +6,8 @@ This is a static website for the student go-kart team of Pravara Rural Engineeri
 
 Extract the ZIP and open `index.html` in a current browser. The site uses local files and needs no installation, server, API key or build command. Keep the folders next to `index.html`.
 
+The homepage opens with a short Team Vajra starting-light animation. Tap anywhere or press Escape to skip it. Direct section links, the standalone game and browsers set to reduce motion go straight to the content.
+
 ## Play Vajra Sprint
 
 Open `play.html` or press **Play game**. Select **Start race** for two laps or **Hairpin challenge** to practise the first bend. The finish screen shows your position in the race, total time and fastest lap. The game saves personal bests, graphics and sound preferences in the visitor's browser. No sign-in or database is needed.
@@ -43,6 +45,7 @@ If you see a 404, check the branch, publishing folder and spelling of `index.htm
 | `css/style.css` | Colours, responsive layouts and motion. The main colour is `--gold`. |
 | `assets/team/` | Original team photographs. Keep existing filenames when replacing WebP images. |
 | `assets/images/` | Team crest, concept artwork and the six CAD images from the design report |
+| `js/intro.js` | Homepage intro, skip controls and reduced motion support |
 | `js/site.js` | Names in `roster`, department captions, photo ordering, gallery, navigation and synthesized engine sound |
 | `js/kart.js` | Kart model, chassis and bodywork viewer, 3D geometry shared with the game |
 | `js/circuit.js` | Track layout, lap length, grip, steering, rivals and collisions |
@@ -65,6 +68,19 @@ Open `play.html` to go straight to the game. You can also open `index.html` and 
 
 Press **C** or tap the camera icon before starting to inspect the front, rear quarter and back of the kart. During a run the same control switches between standard, close and wide chase views.
 
+### Difficulty
+
+Choose a level before starting a race or a hairpin run. **Race menu** lets you change levels after pausing or finishing. Every level uses manual acceleration.
+
+| Level | Handling and rivals |
+| --- | --- |
+| Easy | Slower rivals, more grip, stronger brakes and less drift |
+| Medium | Original handling and rival pace. The default for new visitors |
+| Hard | Faster rivals, less grip and longer braking distances |
+| Extreme | Fastest rivals, least grip and most drift through corners |
+
+Your browser remembers the level and keeps separate best times for each combination of difficulty, weather and event. Existing records count towards Medium. Graphics quality is independent of difficulty.
+
 ### Graphics
 
 Open **Graphics** with the sliders button on the race menu or while paused. **Auto** starts with an estimate of device capability. It reduces detail if the frame rate stays low and increases detail after sustained performance. **Low**, **Medium**, **High** and **Ultra** keep their chosen levels. They change resolution limits, spectator density, sky detail and rain effects. WebGL adds surface reflections. Ultra can run slowly on phones or in software mode. The camera and graphics controls work independently. Your choice stays in this browser if storage is available.
@@ -77,7 +93,7 @@ The kart follows the direction of the course. Steer to choose your line and pass
 
 ### Hairpin challenge
 
-Select **Hairpin challenge** and **Start run**. Accelerate from a standing start for the 111 m sector. The first right turn is named Pravara. Aim for 60 km/h in Sunset or 51 km/h in Storm. Start braking earlier in rain. Tap right to keep the kart off the outside kerb. Release the brake and press the accelerator to pick up speed on the exit.
+Select **Hairpin challenge** and **Start run**. Accelerate from a standing start for the 111 m sector. The first right turn is named Pravara. Aim for the speed shown in the menu for your difficulty and weather. On Medium, this is 60 km/h in Sunset or 51 km/h in Storm. Start braking earlier in rain. Tap right to keep the kart off the outside kerb. Release the brake and press the accelerator to pick up speed on the exit.
 
 The game checks your speed at the apex, the centre of the bend. A small margin above the target is allowed. Stay inside the white lines and avoid contact. **Retry** restores the same standing start and clears damage feedback, tyre marks and boost use. Only clean runs set a practice record. **Race menu** goes back to the starting grid.
 

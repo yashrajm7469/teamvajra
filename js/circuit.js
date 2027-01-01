@@ -55,6 +55,15 @@
   const paint=[0xffcc00,0xff513e,0x24c5e2,0xecedef,0x89eb51];
   const halfWidth=.64,wall=5.68-halfWidth,kerb=4.3-halfWidth;
   const practiceStart=6,practiceEnd=practiceStart+111;
+  // Medium retains the original kart and opponent tuning. The same tyre
+  // and brake limits drive both the simulation and the approach signs.
+  const difficulties=[
+    {id:'easy',   name:'Easy',   pace:.90, grip:1.24, brakes:1.2, drift:.65},
+    {id:'medium', name:'Medium', pace:1,   grip:1,    brakes:1,   drift:1},
+    {id:'hard',   name:'Hard',   pace:1.06,grip:.92,  brakes:.92, drift:1.08},
+    {id:'extreme',name:'Extreme',pace:1.12,grip:.84,  brakes:.85, drift:1.16}
+  ];
+  const difficulty=id=>difficulties.find(level=>level.id===id)||difficulties[1];
   // Braking zones in arc metres. The first and last markers bracket the bend.
   const corners=[
     [53,65,98,'Pravara'],[119,149,163,'Switchback'],[194,208,225,'Tower'],
@@ -69,8 +78,8 @@
     const turn=corners.find(c=>d<c.exit)||corners[0];
     const distance=turn.entry-d+(d>=corners.at(-1).exit?lapLength:0);
     // Aim for a modest reserve of grip, including a reaction allowance.
-    const target=Math.min(25,Math.sqrt((r.storm?11:15)/turn.curve));
-    const brakeDistance=Math.max(0,(p.speed*p.speed-target*target)/(2*(r.storm?10:14)));
+    const target=Math.min(25,Math.sqrt(r.grip/turn.curve));
+    const brakeDistance=Math.max(0,(p.speed*p.speed-target*target)/(2*r.brakes));
     const urgent=distance<brakeDistance+p.speed*.42 && p.speed>target+1.3 && d<turn.apex+4;
     return {turn,distance,target,urgent};
   }
@@ -79,10 +88,12 @@
       dx:0,speed:0,hit:0,finish:0,steer:0,returnTime:0,lean:0,pitch:0,yaw:0,roll:0,
       brake:false,onWall:false,contact:0,avoid:0,avoidTime:0};
   }
-  function newRace(storm=false,practice=false){
+  function newRace(storm=false,practice=false,levelId='medium'){
+    const level=difficulty(levelId);
     const cars=practice?[car(0)]:paint.map((_,i)=>car(i)),p=cars[0];
     if(practice)Object.assign(p,{d:practiceStart,x:-.85});
-    return {cars,p,storm,practice,time:0,lap:1,rank:cars.length,boost:1,thrust:false,lock:0,
+    return {cars,p,storm,practice,level,grip:(storm?11:15)*level.grip,brakes:(storm?10:14)*level.brakes,
+      time:0,lap:1,rank:cars.length,boost:1,thrust:false,lock:0,
       braking:false,gas:false,slide:0,notice:'',noticeTime:0,gear:1,rpm:1150,
       flash:0,bolt:0,lastLightning:-20,hits:0,wide:false,apexSpeed:0,firstBrake:null,
       firstLap:0,gridTime:0,boostView:0,skids:[],skidPoint:null,impact:null,curb:0,clean:true};
@@ -111,6 +122,7 @@
       pace=Math.min(pace,Math.sqrt((13.8+i*.53)/(bend+.0005)+m*20));
     }
     if(r.storm)pace*=.88;
+    pace*=r.level.pace;
     const corner=at(bot.d+6).bend;
     let line=clamp(corner*45,-2.1,2.1)+.55*Math.sin(bot.d*.038+i*1.7);
     bot.avoidTime=Math.max(0,bot.avoidTime-dt);
@@ -127,7 +139,7 @@
     }
     if(bot.avoidTime)line=bot.avoid*2.42;
     const previous=bot.speed;
-    bot.speed+=clamp(pace-bot.speed,-(r.storm?9.8:13)*dt,(4.55+.24*i)*dt);
+    bot.speed+=clamp(pace-bot.speed,-(r.storm?9.8:13)*dt,(4.55+.24*i)*r.level.pace*dt);
     bot.brake=bot.speed<previous-.03;
     bot.dx=ease(bot.dx,clamp((line-bot.x)*2,-4,4),7,dt);
     bot.x=clamp(bot.x+bot.dx*dt,-3.8,3.8);
@@ -191,13 +203,13 @@
     const limit=edge?13.5:top;
     const acceleration=r.thrust?11.4:7.2-.105*p.speed;
     const drag=edge?10.8:3.7;
-    const braking=(r.storm?10:14)*(edge?.77:1);
+    const braking=r.brakes*(edge?.77:1);
     const target=r.gas?limit:0;
     p.speed+=clamp(target-p.speed,-(brake?braking:drag)*dt,acceleration*dt);
 
     // Speed squared over radius determines the demand on the tyres. Steering
     // moves the kart across the track while the assist handles the base heading.
-    const grip=(r.storm?11:15)*(edge?.76:1);
+    const grip=r.grip*(edge?.76:1);
     const load=here.bend*p.speed*p.speed/clamp(1-p.x*here.bend,.78,1.2);
     const slip=clamp((Math.abs(load)/grip-.95)/.98,0,1);
     r.slide=ease(r.slide,slip,slip>r.slide?13:7,dt);
@@ -209,7 +221,7 @@
     else p.returnTime=steer?0:Math.max(0,p.returnTime-dt);
     if(touch)p.steer=clamp(input.axis,-1,1);
     else p.steer=p.returnTime?0:ease(p.steer,steer,steer?14:18,dt);
-    const outward=clamp(load*(.055+.115*r.slide),-6.2,6.2);
+    const outward=clamp(load*(.055+.115*r.slide)*r.level.drift,-6.2,6.2);
     const across=p.steer*Math.min(7.5,p.speed*.69)*(1-.48*r.slide);
     const response=p.returnTime?(p.steer?34:45):(r.storm?5.7:8.8);
     const rate=p.returnTime&&r.storm?response*.77:response;
@@ -257,5 +269,5 @@
     const finish=r.practice?practiceEnd:total;
     if(p.d>=finish){p.finish=r.time;p.d=finish;play('finish');}
   }
-  Object.assign(window.Vajra,{at,lapLength,total,samples,newRace,simulate,clamp,wrap,guide,corners,practiceEnd});
+  Object.assign(window.Vajra,{at,lapLength,total,samples,difficulty,newRace,simulate,clamp,wrap,guide,corners,practiceEnd});
 })();

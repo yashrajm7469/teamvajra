@@ -16,14 +16,14 @@
   <title>Vajra Sprint · Loni Circuit</title>
   <meta name="description" content="Race Team Vajra’s go-kart or practise the first hairpin on the Loni Circuit.">
   <link rel="icon" href="assets/images/crest.webp">
-  <link rel="stylesheet" href="css/style.css?v=27-01-manual">
+  <link rel="stylesheet" href="css/style.css?v=27-01-grid">
   <script defer src="js/kart.js"></script>
-  <script defer src="js/circuit.js?v=27-01-manual"></script>
+  <script defer src="js/circuit.js?v=27-01-grid"></script>
   <script defer src="js/models.js"></script>
   <script defer src="js/spectators.js"></script>
   <script defer src="js/scene.js?v=27-01-touch"></script>
   <script defer src="js/sound.js"></script>
-  <script defer src="js/game.js?v=27-01-secure"></script>
+  <script defer src="js/game.js?v=27-01-grid"></script>
 </head>
 <body data-arcade>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +55,7 @@
       <button class="game-icon close" aria-label="Close game"><svg class="icon"><use href="#close"/></svg></button>
     </div>
     <div id="hud" hidden>
-      <div class="timing"><div><small id="pos-title">Pos</small><b id="position">5/5</b></div><div><small id="lap-title">Lap</small><b id="lap">1/2</b></div><div><small>Time</small><b id="clock">0:00.00</b></div></div>
+      <div class="timing"><div><small id="pos-title">Pos</small><b id="position">5/5</b></div><div><small id="lap-title">Lap</small><b id="lap">1/2</b></div><div><small>Time</small><b id="clock">0:00.00</b></div><span id="race-level"></span></div>
       <canvas id="map" width="330" height="196" aria-label="Circuit map"></canvas>
       <div class="corner-guide" id="guide" hidden>
         <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M9 37V23Q9 13 19 13H35M25 3L35 13 25 23"/></svg>
@@ -69,10 +69,19 @@
       <div class="race-copy">
         <div class="kicker"><svg class="flag"><use href="#check"/></svg><span id="record">2 laps · 750 m each</span></div>
         <h2 id="race-title">Loni Circuit</h2>
-        <p id="race-tip">Five karts. Two laps. Get ahead before the hairpin.</p>
+        <p id="race-tip" aria-live="polite">Five karts. Two laps. Get ahead before the hairpin.</p>
         <div id="scorecard" hidden>
           <div class="card-data"><div><small>Race time</small><b id="card-time"></b></div><div><small>Fastest lap</small><b id="card-lap"></b></div><div><small>Race place</small><b id="card-place"></b></div></div>
         </div>
+        <fieldset id="difficulty" aria-describedby="race-tip">
+          <legend>Difficulty</legend>
+          <div class="levels">
+            <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+            <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+            <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+            <label><input type="radio" name="difficulty" value="extreme"><span>Extreme</span></label>
+          </div>
+        </fieldset>
         <div class="options">
           <div class="conditions" role="group" aria-label="Track conditions">
             <button data-weather="sunset" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 17h18M6 21h12M7 13a5 5 0 0 1 10 0M12 3v2M3 12h1m16 0h1M5 5l2 2m10 0 2-2"/></svg>Sunset</button>

@@ -320,6 +320,81 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
   .caption b,.dept .caption b{font-size:1rem}
   #names{grid-template-columns:1fr}
 }
+
+/* Opening grid. The diagonal wipe reveals the homepage underneath. */
+#intro[open]{
+  --launch:cubic-bezier(.16,.86,.23,1);
+  position:fixed;inset:0;margin:0;max-width:none;max-height:none;
+  width:100%;height:100vh;height:100dvh;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#26292d,#111214 50%,#060709 90%);
+  color:white;cursor:pointer;user-select:none;animation:intro-away .48s 2s cubic-bezier(.76,0,.26,1) both
+}
+#intro::backdrop{background:transparent}
+#intro .close{
+  top:auto;bottom:max(1.1rem,env(safe-area-inset-bottom));right:max(4vw,env(safe-area-inset-right));
+  display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.6em 1em;
+  background:#08090ce6;color:#fff;border:1px solid #ffffff50;
+  font:700 .94rem/1 var(--display);letter-spacing:.09em;text-transform:uppercase
+}
+#intro .close .icon,#intro .close:hover{color:var(--gold)}
+#intro .close:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.intro-track{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.intro-track::before,.intro-track::after{content:"";position:absolute;z-index:-1}
+.intro-track::before{
+  inset:0;background:radial-gradient(circle,#fff2 .8px,transparent 1px) 0 0/6px 6px;
+  mask-image:linear-gradient(120deg,black,transparent 42%,transparent 58%,black)
+}
+.intro-track::after{
+  z-index:1;inset:-1% -45%;transform:skewX(-18deg) scaleX(-1);
+  background:linear-gradient(90deg,var(--gold) 0 1%,transparent 1% 1.8%,white 1.8% 3%,transparent 3% 5%,var(--gold) 5% 100%);
+  animation:launch-wipe .55s 1.79s cubic-bezier(.7,0,.35,1) both
+}
+.intro-flank{position:absolute;z-index:-2;inset:0;transform:skewY(-19deg)}
+.intro-flank:nth-child(2){transform:skewY(-19deg) rotate(180deg)}
+.intro-flank::before,.intro-flank::after{content:"";position:absolute;left:0;bottom:12%;width:44vw}
+.intro-flank::before{
+  height:29%;transform:skewX(-34deg);transform-origin:bottom;
+  background:conic-gradient(from 90deg,#ffffff14 25%,transparent 0 50%,#ffffff14 0 75%,transparent 0) 0 0/7vmin 7vmin;
+  mask-image:linear-gradient(35deg,black 18%,transparent 72%)
+}
+.intro-flank::after{
+  height:22%;background:var(--gold);transform-origin:left;
+  clip-path:polygon(0 0,66% 17%,0 8%,0 15%,99% 36%,28% 32%,72% 51%,0 43%,0 48%,50% 59%,0 55%,0 62%,93% 82%,0 92%,0 98%,59% 99%,0 100%);
+  animation:launch-stripes .85s var(--launch) both
+}
+.intro-lockup{position:relative;width:min(74vw,63vh,560px);animation:launch-zoom 2.05s ease-out both}
+.intro-lockup>svg{width:100%;display:block;overflow:visible}
+.intro-lockup>svg use{animation:launch-type .55s .12s var(--launch) both}
+.intro-lockup>svg use:nth-child(2){--offset:68%;animation-delay:.26s}
+.intro-lockup>svg use:nth-child(3){--offset:42%;animation-delay:.48s}
+.intro-line,.grid-lights{display:flex;align-items:center;justify-content:center}
+.intro-line{
+  gap:1em;margin-top:6%;font:700 clamp(.8rem,min(3.9vw,2.6vh),1.34rem)/1 var(--display);
+  letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;animation:launch-line .5s .52s var(--launch) both
+}
+.intro-line .flag{color:var(--gold);width:1.6em}
+.grid-lights{gap:3%;margin-bottom:6%}
+.grid-lights i{
+  width:3.1%;aspect-ratio:1;border-radius:50%;background:#3a3c3e;
+  box-shadow:0 0 0 2px #090a0b,0 0 0 3px #ffffff21;
+  animation:launch-light .17s .6s both
+}
+.grid-lights i:nth-child(2){animation-delay:.82s}
+.grid-lights i:nth-child(3){animation-delay:1.04s}
+.grid-lights i:nth-child(4){animation-delay:1.26s}
+.grid-lights i:nth-child(5){animation-delay:1.48s}
+@keyframes launch-stripes{from{transform:scaleX(0)}}
+@keyframes launch-type{from{opacity:0;transform:translateX(var(--offset,-68%))}}
+@keyframes launch-line{from{opacity:0;transform:translateY(80%)}}
+@keyframes launch-light{to{background:var(--gold);box-shadow:0 0 0 2px #201900,0 0 0 3px #ffcb0066,0 0 23px #ffcb0099}}
+@keyframes launch-zoom{from{transform:scale(.91)}to{transform:scale(1.035)}}
+@keyframes launch-wipe{from{translate:-100% 0}to{translate:0 0}}
+@keyframes intro-away{from{clip-path:polygon(-40% 0,100% 0,100% 100%,-75% 100%)}to{clip-path:polygon(145% 0,145% 0,110% 100%,110% 100%)}}
+@media(orientation:portrait){
+  .intro-flank::before,.intro-flank::after{width:82vw;bottom:7%}
+  .intro-flank::after{height:15%}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
@@ -679,4 +754,47 @@ dialog .close{position:absolute;right:1rem;top:1rem;z-index:3}
 @media(orientation:landscape) and (max-width:570px){
   .speedo{right:50%;font-size:.74rem}
   .controls .steer{flex-basis:30vw}
+}
+
+/* Race setup. Each slash represents one step up in difficulty. */
+#difficulty{border:0;padding:0;margin:1.1rem 0 0;width:min(100%,440px);min-width:0}
+#difficulty legend{padding:0;margin-bottom:.48rem;color:#fffb;font:700 .94rem/1 var(--display);text-transform:uppercase;letter-spacing:.14em}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.levels label{position:relative;cursor:pointer;touch-action:manipulation}
+.levels input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.levels span{display:flex;gap:.45em;align-items:center;justify-content:center;min-height:46px;background:#0f131cea;border:1px solid #fff6;font:700 clamp(.95rem,1.4vw,1.1rem)/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.levels span::before{content:"";width:3px;height:.86em;margin-right:2px;transform:skewX(-16deg);color:var(--gold);background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px)}
+.levels label:nth-child(2) span::before{width:8px}
+.levels label:nth-child(3) span::before{width:13px}
+.levels label:nth-child(4) span::before{width:18px}
+.levels label:hover span{border-color:var(--gold)}
+.levels input:checked+span{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.levels input:checked+span::before{color:inherit}
+.levels input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+#race-level{position:absolute;left:0;top:calc(100% + .55rem);background:#10131ad9;color:white;border-left:3px solid var(--gold);padding:.32em .62em;font-size:clamp(.75rem,1vw,1rem);letter-spacing:.12em;line-height:1}
+#game-panel{touch-action:pan-y}
+#game-panel:has(#difficulty:not([hidden])) #race-tip{min-height:2lh;text-shadow:0 1px 4px #090a0f}
+@media(max-width:770px) and (orientation:portrait){
+  #game-panel{background:linear-gradient(#070a11ed,#111520cf 40%,#10131a66 70%,transparent)}
+  #difficulty{margin-top:.8rem}
+  .levels span{min-height:44px;gap:.3em;font-size:.92rem}
+}
+@media(max-width:420px),(max-width:660px) and (orientation:landscape){
+  .levels span{flex-direction:column;gap:5px;font-size:.88rem}
+  .levels span::before{height:8px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  #difficulty{margin-top:.55rem}
+  #difficulty legend{font-size:.78rem;margin-bottom:.34rem}
+  .levels span{min-height:38px;font-size:.88rem;gap:.28em}
+  #game-panel{background:linear-gradient(90deg,#070a11fa,#0d1018c9 46%,#0d101833 65%,transparent)}
+  #game-panel .race-copy{width:clamp(min(315px,91vw),54vw,440px)}
+  #race-level{top:calc(100% + .24rem)}
+}
+@media(max-height:355px) and (orientation:landscape){
+  #game-panel{padding-block:48px 6px}
+  #game-panel .race-copy h2{font-size:1.96rem;margin-block:.18rem}
+  .race-copy .kicker{font-size:.78rem}
+  #difficulty,.options,.race-actions{margin-top:.4rem}
+  .levels span{min-height:36px}
 }
